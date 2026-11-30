@@ -11,10 +11,10 @@
     @if ($sales->characters()->count())
 </div>
 
-<div class="row mb-2">
+<div class="row mb-2 justify-content-center">
     @foreach ($sales->characters as $character)
         @if ($character->character->deleted_at)
-            <div class="col-lg mb-2">
+            <div class="{{ $loop->count > 1 ? 'col-lg-6' : 'col-lg' }} mb-2">
                 <div class="card h-100">
                     <div class="alert alert-warning my-auto mx-2">
                         <i class="fas fa-exclamation-triangle"></i> This character has been deleted.
@@ -22,7 +22,7 @@
                 </div>
             </div>
         @else
-            <div class="col-lg mb-2">
+            <div class="{{ $loop->count > 1 ? 'col-lg-6' : 'col-lg' }} mb-2">
                 @include('sales._character', ['character' => $character, 'loop' => $loop])
             </div>
         @endif
