@@ -9,6 +9,7 @@ use App\Models\Item\Item;
 use App\Models\Item\ItemCategory;
 use App\Models\Loot\LootTable;
 use App\Models\Pet\Pet;
+use App\Models\Pet\PetVariant;
 use App\Services\LootService;
 use Illuminate\Http\Request;
 
@@ -46,6 +47,7 @@ class LootTableController extends Controller {
             'table'      => new LootTable,
             'items'      => Item::orderBy('name')->pluck('name', 'id'),
             'pets'       => Pet::orderBy('name')->pluck('name', 'id'),
+            'petVariants' => $this->getPetVariantOptions(),
             'categories' => ItemCategory::orderBy('sort', 'DESC')->pluck('name', 'id'),
             'currencies' => Currency::orderBy('name')->pluck('name', 'id'),
             'tables'     => LootTable::orderBy('name')->pluck('name', 'id'),
@@ -74,6 +76,7 @@ class LootTableController extends Controller {
             'table'      => $table,
             'items'      => Item::orderBy('name')->pluck('name', 'id'),
             'pets'       => Pet::orderBy('name')->pluck('name', 'id'),
+            'petVariants' => $this->getPetVariantOptions(),
             'categories' => ItemCategory::orderBy('sort', 'DESC')->pluck('name', 'id'),
             'currencies' => Currency::orderBy('name')->pluck('name', 'id'),
             'tables'     => LootTable::orderBy('name')->pluck('name', 'id'),
@@ -172,5 +175,19 @@ class LootTableController extends Controller {
             'results'  => $results,
             'quantity' => $request->get('quantity'),
         ]);
+    }
+
+    /**
+     * Gets pet variants for a select, grouped by parent pet (renders as optgroups).
+     *
+     * @return array
+     */
+    private function getPetVariantOptions() {
+        return PetVariant::with('pet')->get()
+            ->filter(fn ($variant) => $variant->pet)
+            ->sortBy(fn ($variant) => $variant->pet->name.' '.$variant->variant_name)
+            ->groupBy(fn ($variant) => $variant->pet->name)
+            ->map(fn ($variants) => $variants->pluck('variant_name', 'id')->toArray())
+            ->toArray();
     }
 }
