@@ -174,7 +174,7 @@ class SubmissionManager extends Service {
             }
 
             // Set items that have been attached
-            $assets = $this->createUserAttachments($submission, $data, $user);
+            $assets = $this->createUserAttachments($submission, $data, $user, $prompt);
             $userAssets = $assets['userAssets'];
             $promptRewards = $assets['promptRewards'];
 
@@ -277,7 +277,7 @@ class SubmissionManager extends Service {
             }
 
             // Then, re-attach everything fresh.
-            $assets = $this->createUserAttachments($submission, $data, $user);
+            $assets = $this->createUserAttachments($submission, $data, $user, $prompt);
             $userAssets = $assets['userAssets'];
             $promptRewards = $assets['promptRewards'];
             $this->createCharacterAttachments($submission, $data);
@@ -944,8 +944,10 @@ class SubmissionManager extends Service {
      * @param mixed $submission the submission object
      * @param mixed $data       the data for creating the attachments
      * @param mixed $user       the user object
+     * @param mixed $prompt     the prompt being submitted to (null for claims); passed in because
+     *                          on edit, $submission->prompt is still the old prompt until saved
      */
-    private function createUserAttachments($submission, $data, $user) {
+    private function createUserAttachments($submission, $data, $user, $prompt = null) {
         $userAssets = createAssetsArray();
 
         // Attach items. Technically, the user doesn't lose ownership of the item - we're just adding an additional holding field.
@@ -995,8 +997,8 @@ class SubmissionManager extends Service {
 
         // Get a list of rewards, then create the submission itself
         $promptRewards = createAssetsArray();
-        if ($submission->status == 'Pending' && isset($submission->prompt_id) && $submission->prompt_id) {
-            foreach ($submission->prompt->rewards as $reward) {
+        if ($submission->status == 'Pending' && $prompt) {
+            foreach ($prompt->rewards as $reward) {
                 addAsset($promptRewards, $reward->reward, $reward->quantity);
             }
         }
