@@ -22,7 +22,7 @@
                 <div class="form-group">
                     @include('widgets._pet_drop_loot_select', [
                         'loots' => $variant_drop->rewards()[strtolower($label)] ?? null,
-                        'group' => strtolower(str_replace(' ', '_', $label)),
+                        'group' => strtolower($label),
                         'label' => $label,
                     ])
                 </div>
