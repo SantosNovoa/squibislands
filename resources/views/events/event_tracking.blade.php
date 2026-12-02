@@ -24,6 +24,24 @@
                 </div>
             </div>
         @endif
+        @if (Settings::get('event_teams') && $teams->count())
+            @php
+                $teamColours = ['bg-success', 'bg-danger', 'bg-info', 'bg-warning', 'bg-primary', 'bg-secondary'];
+                $teamTotal = $teams->sum(fn ($team) => $team->weightedScore);
+            @endphp
+            <div class="progress mb-2" style="height: 2em;">
+                @foreach ($teams as $team)
+                    @php
+                        $teamShare = $teamTotal > 0 ? ($team->weightedScore / $teamTotal) * 100 : 100 / $teams->count();
+                    @endphp
+                    <div class="progress-bar progress-bar-striped progress-bar-animated {{ $teamColours[$loop->index % count($teamColours)] }}" role="progressbar" style="width: {{ $teamShare }}%" aria-valuenow="{{ round($teamShare) }}" aria-valuemin="0" aria-valuemax="100" data-toggle="tooltip" title="{{ $team->name }}: {{ $team->weightedScore }}">
+                        @if ($teamShare > 0)
+                            <h5 class="align-self-center my-2">{{ $team->name }} ・ {{ round($teamShare) }}%</h5>
+                        @endif
+                    </div>
+                @endforeach
+            </div>
+        @endif
         @if (Settings::get('event_global_score'))
             <p class="text-center">
                 The current event currency is {{ $currency->name }}, and the current global total is {!! $currency->display($total ? $total->quantity : 0) !!}{{ Settings::get('event_global_goal') != 0 ? '.' : '!' }}
