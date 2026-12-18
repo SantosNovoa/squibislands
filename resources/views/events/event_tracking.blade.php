@@ -77,6 +77,38 @@
                                 Members: {{ $team->members->count() }} ・
                                 Score: {{ $team->weightedScore }}
                             </p>
+                            @php
+                                $teamMembers = $team->members->filter(fn ($member) => $member->user)->sortBy(fn ($member) => strtolower($member->user->name))->sortByDesc('event_score');
+                            @endphp
+                            @if ($teamMembers->count())
+                                <a class="btn btn-sm btn-outline-secondary mb-2" data-toggle="collapse" href="#team-members-{{ $team->id }}" role="button" aria-expanded="false" aria-controls="team-members-{{ $team->id }}">
+                                    <i class="fas fa-users mr-1"></i> View Members
+                                </a>
+                                <div class="collapse" id="team-members-{{ $team->id }}">
+                                    <div class="table-responsive mb-2 text-left" style="max-height: 300px; overflow-y: auto;">
+                                        <table class="table table-striped table-sm mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Username</th>
+                                                    <th>Contributed</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach ($teamMembers as $member)
+                                                    <tr>
+                                                        <td>
+                                                            {!! $member->user->displayName !!}
+                                                        </td>
+                                                        <td>
+                                                            {!! $currency->display($member->event_score) !!}
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            @endif
                             @if (Auth::check() && !isset(Auth::user()->settings->team_id))
                                 {!! Form::open(['url' => 'event-tracking/team/' . $team->id]) !!}
                                 {!! Form::submit('Join Team', ['class' => 'btn btn-primary']) !!}

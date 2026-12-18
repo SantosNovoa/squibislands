@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Currency\Currency;
 use App\Models\EventTeam;
 use App\Models\SitePage;
+use App\Models\User\User;
 use App\Models\User\UserCurrency;
 use App\Services\EventService;
 use Illuminate\Http\Request;
@@ -35,7 +36,8 @@ class EventController extends Controller {
             'total'    => $total,
             'progress' => $this->getProgress($total),
             'page'     => SitePage::where('key', 'event-tracker')->first(),
-            'teams'    => EventTeam::all(),
+            'teams'    => EventTeam::with('members.user.rank')->get(),
+            'users'    => User::orderBy('name')->pluck('name', 'id')->toArray(),
         ]);
     }
 
@@ -77,6 +79,47 @@ class EventController extends Controller {
         $data = $request->only(['name', 'image', 'remove_image', 'score']);
         if ($service->updateTeams($data, Auth::user())) {
             flash('Teams updated successfully.')->success();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
+        }
+
+        return redirect()->back();
+    }
+
+    /**
+     * Adds a user to an event team.
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function postAddTeamMember(Request $request, EventService $service) {
+        $request->validate([
+            'user_id' => 'required',
+            'team_id' => 'required',
+        ]);
+
+        if ($service->addTeamMember($request->only(['user_id', 'team_id']), Auth::user())) {
+            flash('User added to team successfully.')->success();
+        } else {
+            foreach ($service->errors()->getMessages()['error'] as $error) {
+                flash($error)->error();
+            }
+        }
+
+        return redirect()->back();
+    }
+
+    /**
+     * Removes a user from their event team.
+     *
+     * @param int $id
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function postRemoveTeamMember(Request $request, EventService $service, $id) {
+        if ($service->removeTeamMember($id, (bool) $request->get('deduct_score'), Auth::user())) {
+            flash('User removed from team successfully.')->success();
         } else {
             foreach ($service->errors()->getMessages()['error'] as $error) {
                 flash($error)->error();

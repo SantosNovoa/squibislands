@@ -4,7 +4,9 @@ namespace App\Services;
 
 use App\Facades\Settings;
 use App\Models\EventTeam;
+use App\Models\User\User;
 use App\Models\User\UserCurrency;
+use App\Models\User\UserSettings;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
@@ -38,6 +40,8 @@ class EventService extends Service {
             if (EventTeam::where('score', '>', 0)->exists()) {
                 EventTeam::where('score', '>', 0)->update(['score' => 0]);
             }
+
+            UserSettings::where('event_score', '>', 0)->update(['event_score' => 0]);
 
             $this->logAdminAction($user, 'Cleared Event Currency', 'Cleared event currency and team scores');
 
@@ -82,7 +86,7 @@ class EventService extends Service {
                     }
 
                     if ($team->members()->count()) {
-                        $team->members()->update(['team_id' => null]);
+                        $team->members()->update(['team_id' => null, 'event_score' => 0]);
                     }
 
                     $team->delete();
@@ -139,6 +143,90 @@ class EventService extends Service {
             }
 
             $this->logAdminAction($user, 'Updated Event Teams', 'Updated event teams');
+
+            return $this->commitReturn(true);
+        } catch (\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+
+        return $this->rollbackReturn(false);
+    }
+
+    /**
+     * Adds a user to an event team.
+     *
+     * @param array                 $data
+     * @param \App\Models\User\User $staff
+     *
+     * @return bool
+     */
+    public function addTeamMember($data, $staff) {
+        DB::beginTransaction();
+
+        try {
+            $user = User::find($data['user_id'] ?? null);
+            if (!$user) {
+                throw new \Exception('Invalid user selected.');
+            }
+
+            $team = EventTeam::find($data['team_id'] ?? null);
+            if (!$team) {
+                throw new \Exception('Invalid team selected.');
+            }
+
+            if ($user->settings->team_id) {
+                $currentTeam = EventTeam::find($user->settings->team_id);
+                throw new \Exception($user->name.' is already on '.($currentTeam ? $currentTeam->name : 'a team').'. Remove them from that team first.');
+            }
+
+            $user->settings->update(['team_id' => $team->id, 'event_score' => 0]);
+
+            $this->logAdminAction($staff, 'Added Event Team Member', 'Added '.$user->displayName.' to '.$team->name);
+
+            return $this->commitReturn(true);
+        } catch (\Exception $e) {
+            $this->setError('error', $e->getMessage());
+        }
+
+        return $this->rollbackReturn(false);
+    }
+
+    /**
+     * Removes a user from their event team.
+     *
+     * @param int                   $userId
+     * @param bool                  $deductScore whether to subtract the user's contribution from the team's score
+     * @param \App\Models\User\User $staff
+     *
+     * @return bool
+     */
+    public function removeTeamMember($userId, $deductScore, $staff) {
+        DB::beginTransaction();
+
+        try {
+            $user = User::find($userId);
+            if (!$user) {
+                throw new \Exception('Invalid user selected.');
+            }
+
+            if (!$user->settings->team_id) {
+                throw new \Exception($user->name.' is not on a team.');
+            }
+
+            $team = EventTeam::find($user->settings->team_id);
+            $contribution = (int) $user->settings->event_score;
+
+            if ($deductScore && $team && $contribution > 0) {
+                $team->update(['score' => max(0, $team->score - $contribution)]);
+            }
+
+            $user->settings->update(['team_id' => null, 'event_score' => 0]);
+
+            $this->logAdminAction(
+                $staff,
+                'Removed Event Team Member',
+                'Removed '.$user->displayName.' from '.($team ? $team->name : 'their team').($deductScore && $contribution > 0 ? ' and deducted '.$contribution.' from the team score' : '')
+            );
 
             return $this->commitReturn(true);
         } catch (\Exception $e) {

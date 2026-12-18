@@ -42,7 +42,7 @@ class EventController extends Controller {
             'currency' => Currency::find(Settings::get('event_currency')),
             'total'    => $total,
             'progress' => $total && $goal ? ($total->quantity < $goal ? ($total->quantity / $goal) * 100 : 100) : 0,
-            'teams'    => EventTeam::all(),
+            'teams'    => EventTeam::with('members.user.rank')->get(),
             'page'     => SitePage::where('key', 'event-tracker')->first(),
         ]);
     }

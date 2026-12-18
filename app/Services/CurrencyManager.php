@@ -304,6 +304,9 @@ class CurrencyManager extends Service {
                         }
 
                         $team->update(['score' => $team->score + $quantity]);
+
+                        // Track how much this user has contributed to their team
+                        $recipient->settings->increment('event_score', $quantity);
                     }
                 }
             } else {

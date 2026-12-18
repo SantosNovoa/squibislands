@@ -107,6 +107,75 @@
     </div>
     {!! Form::close() !!}
 
+    @if ($teams->count())
+        <h2 class="mt-4">Team Members</h2>
+
+        <p>
+            Add users to a team or remove them from one. Removing a user takes them off their team and resets their contribution.
+            Check <strong>Deduct score</strong> to also subtract what they contributed from the team's score (e.g. for test accounts).
+            A user who is already on a team has to be removed before they can be added to a different one.
+        </p>
+
+        {!! Form::open(['url' => 'admin/event-settings/teams/members/add']) !!}
+        <div class="row">
+            <div class="col-md-5 form-group">
+                {!! Form::label('member_user_id', 'User') !!}
+                {!! Form::select('user_id', $users, null, ['class' => 'form-control', 'id' => 'member_user_id', 'placeholder' => 'Select a user']) !!}
+            </div>
+            <div class="col-md-5 form-group">
+                {!! Form::label('member_team_id', 'Team') !!}
+                {!! Form::select('team_id', $teams->pluck('name', 'id')->toArray(), null, ['class' => 'form-control', 'id' => 'member_team_id', 'placeholder' => 'Select a team']) !!}
+            </div>
+            <div class="col-md-2 form-group d-flex align-items-end">
+                {!! Form::submit('Add to Team', ['class' => 'btn btn-primary w-100']) !!}
+            </div>
+        </div>
+        {!! Form::close() !!}
+
+        @foreach ($teams as $team)
+            @php
+                $teamMembers = $team->members->filter(fn ($member) => $member->user)->sortBy(fn ($member) => strtolower($member->user->name));
+            @endphp
+            <h4 class="mt-4">{{ $team->name }} <small class="text-muted">({{ $teamMembers->count() }} {{ $teamMembers->count() == 1 ? 'member' : 'members' }})</small></h4>
+            @if ($teamMembers->count())
+                <div class="table-responsive">
+                    <table class="table table-striped table-sm">
+                        <thead>
+                            <tr>
+                                <th>Username</th>
+                                <th>Contributed</th>
+                                <th class="text-right">Remove</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($teamMembers as $member)
+                                <tr>
+                                    <td class="align-middle">
+                                        {!! $member->user->displayName !!}
+                                    </td>
+                                    <td class="align-middle">
+                                        {!! $currency ? $currency->display($member->event_score) : $member->event_score !!}
+                                    </td>
+                                    <td class="text-right">
+                                        {!! Form::open(['url' => 'admin/event-settings/teams/members/remove/' . $member->user_id, 'class' => 'd-inline-flex align-items-center justify-content-end remove-member-form', 'data-name' => $member->user->name]) !!}
+                                        <div class="form-check mr-2 mb-0">
+                                            {!! Form::checkbox('deduct_score', 1, false, ['class' => 'form-check-input', 'id' => 'deduct-' . $member->user_id]) !!}
+                                            {!! Form::label('deduct-' . $member->user_id, 'Deduct score', ['class' => 'form-check-label small']) !!}
+                                        </div>
+                                        {!! Form::submit('Remove', ['class' => 'btn btn-sm btn-danger']) !!}
+                                        {!! Form::close() !!}
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <p class="text-muted">No members yet.</p>
+            @endif
+        @endforeach
+    @endif
+
     {{-- Template for new team rows; inputs are renamed with a unique "new-N" key when cloned so they can't collide with existing team IDs. --}}
     <div class="team-row hide input-group mb-2">
         <input type="text" data-field="name" class="form-control" placeholder="Team Name" aria-label="Team Name">
@@ -129,6 +198,16 @@
             $('.clear-currency-button').on('click', function(e) {
                 e.preventDefault();
                 loadModal("{{ url('admin/event-settings/clear') }}", 'Clear Event Currency');
+            });
+
+            $('#member_user_id').selectize();
+
+            $('.remove-member-form').on('submit', function(e) {
+                var name = $(this).data('name');
+                var deduct = $(this).find('input[name=deduct_score]').is(':checked');
+                if (!confirm('Remove ' + name + ' from their team?' + (deduct ? ' Their contribution will also be deducted from the team score.' : ''))) {
+                    e.preventDefault();
+                }
             });
 
             $('#add-team').on('click', function(e) {

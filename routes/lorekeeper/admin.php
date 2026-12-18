@@ -635,6 +635,8 @@ Route::group(['prefix' => 'event-settings', 'middleware' => 'power:edit_inventor
     Route::get('clear', 'EventController@getClearEventCurrency');
     Route::post('clear', 'EventController@postClearEventCurrency');
     Route::post('teams', 'EventController@postEventTeams');
+    Route::post('teams/members/add', 'EventController@postAddTeamMember');
+    Route::post('teams/members/remove/{id}', 'EventController@postRemoveTeamMember');
 });
 
 // PETS
