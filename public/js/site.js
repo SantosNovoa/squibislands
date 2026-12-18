@@ -25,13 +25,14 @@ function loadModal(url, title) {
 }
 /**
  * Wraps each .table in a .table-responsive box so wide tables scroll sideways on phones
- * instead of being cut off by the content area. Tables that hold form fields (admin editors)
- * are left alone, since the scroll box would clip their dropdowns.
+ * instead of being cut off by the content area. Tables inside a form, or that hold form fields,
+ * are left alone: their rows often get added later (recipe ingredients, loot rewards) and the
+ * scroll box would clip the dropdowns in them.
  */
 function wrapResponsiveTables(root) {
     $(root || document).find('table.table').each(function () {
         var $table = $(this);
-        if ($table.closest('.table-responsive').length || $table.find('input, select, textarea').length) {
+        if ($table.closest('.table-responsive, form').length || $table.find('input, select, textarea').length) {
             return;
         }
         $table.wrap('<div class="table-responsive"></div>');
