@@ -85,34 +85,36 @@
         </div>
     </div> --}}
 
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Username</th>
-                <th>Primary Alias</th>
-                <th>Rank</th>
-                <th>Joined</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($users as $user)
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
                 <tr>
-                    <td>
-                        {!! $user->displayName !!}
-                    </td>
-                    <td>
-                        {!! $user->displayAlias !!}
-                    </td>
-                    <td>
-                        {!! $user->rank->displayName !!}
-                    </td>
-                    <td>
-                        {!! pretty_date($user->created_at, false) !!}
-                    </td>
+                    <th>Username</th>
+                    <th>Primary Alias</th>
+                    <th>Rank</th>
+                    <th>Joined</th>
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach ($users as $user)
+                    <tr>
+                        <td>
+                            {!! $user->displayName !!}
+                        </td>
+                        <td>
+                            {!! $user->displayAlias !!}
+                        </td>
+                        <td>
+                            {!! $user->rank->displayName !!}
+                        </td>
+                        <td>
+                            {!! pretty_date($user->created_at, false) !!}
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
     {!! $users->render() !!}
 
     <div class="text-center mt-4 small text-muted">{{ $users->total() }} result{{ $users->total() == 1 ? '' : 's' }} found.</div>
