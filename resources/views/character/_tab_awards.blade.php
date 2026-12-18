@@ -6,7 +6,7 @@
                     @foreach ($categoryAwards as $awardtype)
                         <div class="align-items-center character-items-info-container">
                             <a href="{{ $awardtype->first()->url ?? '#' }}">
-                                <img src="{{ $awardtype->first()->imageUrl }}" alt="{{ $awardtype->first()->name }}" class="rounded img-fluid character-item-img" />
+                                <img loading="lazy" src="{{ $awardtype->first()->imageUrl }}" alt="{{ $awardtype->first()->name }}" class="rounded img-fluid character-item-img" />
                             </a>
                             <div class="items-text-container d-flex justify-content-center" style="gap: 5px;">
                                 <span>{{ $awardtype->first()->name }} x{{ $awardtype->sum('pivot.count') }}</span>

@@ -2,7 +2,7 @@
     @if ($subtype->subtypeImageUrl)
         <div class="col-md-3 world-entry-image">
             <a href="{{ $subtype->subtypeImageUrl }}" data-lightbox="entry" data-title="{{ $subtype->name }}">
-                <img src="{{ $subtype->subtypeImageUrl }}" class="world-entry-image" alt="{{ $subtype->name }}" />
+                <img loading="lazy" src="{{ $subtype->subtypeImageUrl }}" class="world-entry-image" alt="{{ $subtype->name }}" />
             </a>
         </div>
     @endif

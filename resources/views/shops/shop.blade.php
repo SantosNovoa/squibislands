@@ -30,7 +30,7 @@
 
     <div class="text-center">
         @if ($shop->has_image)
-            <img src="{{ $shop->shopImageUrl }}" style="max-width: 400px;" alt="{{ $shop->name }}" />
+            <img loading="lazy" src="{{ $shop->shopImageUrl }}" style="max-width: 400px;" alt="{{ $shop->name }}" />
         @endif
         <p>{!! $shop->parsed_description !!}</p>
     </div>
@@ -79,7 +79,7 @@
                                     <div class="col-sm-3 col-6 text-center inventory-item d-flex flex-column justify-content-end" data-id="{{ $item->pivot->id }}">
                                         <div class="mb-1">
                                             @if ($item->imageUrl)
-                                                <a href="#" class="inventory-stack"><img src="{{ $item->imageUrl }}" alt="{{ $item->name }}" style="max-height: 200px;" /></a>
+                                                <a href="#" class="inventory-stack"><img loading="lazy" src="{{ $item->imageUrl }}" alt="{{ $item->name }}" style="max-height: 200px;" /></a>
                                             @endif
                                         </div>
                                         <div>

@@ -58,7 +58,7 @@
                 @if ($shop->has_image)
                     <div class="shop-image container">
                         <a href="{{ $shop->url }}">
-                            <img src="{{ $shop->shopImageUrl }}"
+                            <img loading="lazy" src="{{ $shop->shopImageUrl }}"
                                 style="max-width: 200px !important; max-height: 200px !important;"
                                 alt="{{ $shop->name }}" />
                         </a>

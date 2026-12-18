@@ -170,12 +170,12 @@
                         <a href="{{ $character->url }}" class="character-thumbnail" data-thumb-url="{{ $character->image->thumbnailUrl }}">
                             <div class="tn-background"></div>
                             <div class="ml-thumbnail d-flex justify-content-center">
-                                <img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="Thumbnail for {{ $character->fullName }}" />
+                                <img loading="lazy" src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="Thumbnail for {{ $character->fullName }}" />
                             </div>
                         </a>
                     </div>
                     <div class="mt-1 d-flex justify-content-center">
-                        <img src="/images/data/rarities/{{ $character->rarity->getRarityIconFileNameAttribute() }}" 
+                        <img loading="lazy" src="/images/data/rarities/{{ $character->rarity->getRarityIconFileNameAttribute() }}" 
                         alt="{{ $character->rarity->name }}"
                         data-toggle="tooltip" 
                         data-placement="top" 

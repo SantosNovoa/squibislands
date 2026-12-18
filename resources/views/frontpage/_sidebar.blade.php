@@ -4,7 +4,7 @@
         @foreach ($featuredChars as $character)
             <div id="collapseSpecies_{{ $character->image->species->id }}" class="collapse @if ($character->image->species->id == $featuredFirst) show @endif" aria-labelledby="headingSpecies_{{ $character->image->species->id }}" data-parent="#featAccordion">
                 <div>
-                    <a href="{{ $character->url }}"><img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="Thumbnail for {{ $character->fullName }}" /></a>
+                    <a href="{{ $character->url }}"><img loading="lazy" src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="Thumbnail for {{ $character->fullName }}" /></a>
                 </div>
                 <div class="mt-1">
                     <a href="{{ $character->url }}" class="h6 mb-0">

@@ -118,9 +118,9 @@
                 <div class="col-md-2 character-armoury-info-container">
                     <a href="{{ url('world/weapons/' . $weapon->weapon->id) }}">
                         @if ($weapon->has_image)
-                            <img class="img-fluid rounded character-armoury-img" src="{{ $weapon->imageUrl }}" data-toggle="tooltip" />
+                            <img loading="lazy" class="img-fluid rounded character-armoury-img" src="{{ $weapon->imageUrl }}" data-toggle="tooltip" />
                         @elseif($weapon->weapon->imageUrl)
-                            <img class="img-fluid rounded character-armoury-img" src="{{ $weapon->weapon->imageUrl }}" data-toggle="tooltip" />
+                            <img loading="lazy" class="img-fluid rounded character-armoury-img" src="{{ $weapon->weapon->imageUrl }}" data-toggle="tooltip" />
                         @endif
                     </a>
                     <div class="text-center">{{ $weapon->weapon->name }}</div>
@@ -136,9 +136,9 @@
                 <div class="col-md-2 character-armoury-info-container">
                     <a href="{{ url('world/gear/' . $gear->gear->id) }}">
                         @if ($gear->has_image)
-                            <img class="img-fluid rounded character-armoury-img" src="{{ $gear->imageUrl }}" data-toggle="tooltip" />
+                            <img loading="lazy" class="img-fluid rounded character-armoury-img" src="{{ $gear->imageUrl }}" data-toggle="tooltip" />
                         @elseif($gear->gear->imageUrl)
-                            <img class="img-fluid rounded character-armoury-img" src="{{ $gear->gear->imageUrl }}" data-toggle="tooltip" />
+                            <img loading="lazy" class="img-fluid rounded character-armoury-img" src="{{ $gear->gear->imageUrl }}" data-toggle="tooltip" />
                         @endif
                     </a>
                     <div class="text-center">{!! $gear->gear->name !!}</div>

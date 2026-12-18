@@ -3,7 +3,7 @@
 @else
     <div class="text-center">
         <div class="mb-1"><a href="{{ $stack->equipment->url }}">
-                <img src="{{ $stack->imageUrl }}" class="img-fluid" style="max-height: 250px;" alt="{{ $stack->equipment->name }}" /></a>
+                <img loading="lazy" src="{{ $stack->imageUrl }}" class="img-fluid" style="max-height: 250px;" alt="{{ $stack->equipment->name }}" /></a>
         </div>
         <div class="mb-1"><a href="{{ $stack->equipment->url }}">{{ $stack->equipment->name }}</a></div>
     </div>
@@ -79,7 +79,7 @@
                         <p class="alert alert-info my-2">This equipment can be upgraded to {!! $stack->equipment->parent->displayName !!}!</p>
                         <p>Upgrade costs {{ $stack->equipment->cost }}
                             @if ($stack->equipment->currency_id != 0)
-                                <img src="{!! $stack->equipment->currency->iconurl !!}"> {!! $stack->equipment->currency->displayName !!}.
+                                <img loading="lazy" src="{!! $stack->equipment->currency->iconurl !!}"> {!! $stack->equipment->currency->displayName !!}.
                             @else
                                 stat points.
                             @endif

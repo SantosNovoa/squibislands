@@ -10,7 +10,7 @@
                     @if ($sales->characters->count())
                         <div class="col-md-3 text-center">
                             <a href="{{ $sales->url }}">
-                                <img src="{{ $sales->characters->first()->character->image->thumbnailUrl }}" alt="{!! $sales->characters->first()->character->fullName !!}" class="img-thumbnail mb-1" />
+                                <img loading="lazy" src="{{ $sales->characters->first()->character->image->thumbnailUrl }}" alt="{!! $sales->characters->first()->character->fullName !!}" class="img-thumbnail mb-1" />
                             </a>
                         </div>
                     @endif

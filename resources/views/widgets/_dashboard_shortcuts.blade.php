@@ -24,7 +24,7 @@
         <a href="{{ url($shortcut['url']) }}" class="si-shortcut">
             <div class="si-shortcut-icon">
                 @if ($hasImage)
-                    <img src="{{ asset('images/' . $filename) }}?v={{ filemtime(public_path('images/' . $filename)) }}" alt="">
+                    <img loading="lazy" src="{{ asset('images/' . $filename) }}?v={{ filemtime(public_path('images/' . $filename)) }}" alt="">
                 @else
                     <i class="{{ $shortcut['icon'] }}" aria-hidden="true"></i>
                 @endif

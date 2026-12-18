@@ -1,6 +1,6 @@
 <div class="text-center">
     @if($daily->has_image)
-    <img src="{{ $daily->dailyImageUrl }}" style="max-width: 400px;" alt="{{ $daily->name }}" />
+    <img loading="lazy" src="{{ $daily->dailyImageUrl }}" style="max-width: 400px;" alt="{{ $daily->name }}" />
     @endif    
     <p>{!! $daily->parsed_description !!}</p>
 </div>
@@ -11,7 +11,7 @@
         <form action="" method="post">
             @csrf
             <button class="btn" style="background-color:transparent;" name="daily_id" value="{{ $daily->id }}" @if($isDisabled) disabled @endif>
-                <img src="{{ $daily->buttonImageUrl }}" class="w-100" style="max-width:200px;" />
+                <img loading="lazy" src="{{ $daily->buttonImageUrl }}" class="w-100" style="max-width:200px;" />
             </button>
         </form>
     </div>
@@ -66,7 +66,7 @@
                 @if($daily->progress_display =='all' || ($step <= ($timer->step ?? 0)))
                     @foreach($rewards as $reward)
                     <div class="col-6">
-                        @if($reward->rewardImage)<div class="row justify-content-center"><img src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}" style="max-width:75px;width:100%;" /></div>@endif
+                        @if($reward->rewardImage)<div class="row justify-content-center"><img loading="lazy" src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}" style="max-width:75px;width:100%;" /></div>@endif
                         <div class="row justify-content-center">{{$reward->quantity}} {{$reward->reward()->first()->name}}</div>
 
                     </div>

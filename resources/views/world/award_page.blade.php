@@ -26,7 +26,7 @@
 
     <div class="row world-entry align-items-center">
         @if ($imageUrl)
-            <div class="col-md-3 world-entry-image"><a href="{{ $imageUrl }}" data-lightbox="entry" data-title="{{ $name }}"><img src="{{ $imageUrl }}" class="world-entry-image img-fluid" /></a></div>
+            <div class="col-md-3 world-entry-image"><a href="{{ $imageUrl }}" data-lightbox="entry" data-title="{{ $name }}"><img loading="lazy" src="{{ $imageUrl }}" class="world-entry-image img-fluid" /></a></div>
         @endif
         <div class="{{ $imageUrl ? 'col-md-9' : 'col-12' }}">
             <div class="card mb-2">
@@ -131,7 +131,7 @@
                                             @endphp
 
                                             <div class="col-sm-1">
-                                                <img src="{{ $info->imageUrl }}" class="img-fluid" data-toggle="tooltip" title="{{ $info->name }} x{{ $quantity }}" />
+                                                <img loading="lazy" src="{{ $info->imageUrl }}" class="img-fluid" data-toggle="tooltip" title="{{ $info->name }} x{{ $quantity }}" />
                                             </div>
                                         @endforeach
                                     @endforeach

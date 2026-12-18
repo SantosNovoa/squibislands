@@ -41,7 +41,7 @@
                                     @if ($stack->first()->has_image)
                                         <div class="mb-1">
                                             <a href="#" class="inventory-stack">
-                                                <img src="{{ $stack->first()->imageUrl }}" alt="{{ $stack->first()->name }}" />
+                                                <img loading="lazy" src="{{ $stack->first()->imageUrl }}" alt="{{ $stack->first()->name }}" />
                                             </a>
                                         </div>
                                     @endif
@@ -68,7 +68,7 @@
                     @foreach ($categoryItems as $itemtype)
                         <div class="col-lg-3 col-sm-4 col-12">
                             @if ($itemtype->first()->has_image)
-                                <img src="{{ $itemtype->first()->imageUrl }}" style="height: 25px;" alt="{{ $itemtype->first()->name }}" />
+                                <img loading="lazy" src="{{ $itemtype->first()->imageUrl }}" style="height: 25px;" alt="{{ $itemtype->first()->name }}" />
                             @endif
                             <a href="{{ $itemtype->first()->idUrl }}">{{ $itemtype->first()->name }}</a>
                             <ul class="mb-0" data-id="{{ $itemtype->first()->pivot->id }}" data-name="{{ $user->name }}'s {{ $itemtype->first()->name }}">

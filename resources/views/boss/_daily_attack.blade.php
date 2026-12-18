@@ -8,7 +8,7 @@
             {!! Form::open(['url' => 'boss/' . $boss->id . '/attack/daily_login', 'onsubmit' => "this.querySelector('button').disabled = true;"]) !!}
             @if ($boss->dailyButtonImageUrl)
                 <button type="submit" class="btn p-0 border-0 bg-transparent boss-daily-attack-btn" data-toggle="tooltip" title="Daily Attack!">
-                    <img src="{{ $boss->dailyButtonImageUrl }}" class="img-fluid" alt="Daily Attack" />
+                    <img loading="lazy" src="{{ $boss->dailyButtonImageUrl }}" class="img-fluid" alt="Daily Attack" />
                 </button>
             @else
                 <button type="submit" class="btn btn-danger btn-lg px-5 py-3 boss-daily-attack-btn">
@@ -19,7 +19,7 @@
             <div class="small text-muted mt-1">Your free attack for today.</div>
         @else
             @if ($boss->dailyButtonImageUrl)
-                <img src="{{ $boss->dailyButtonImageUrl }}" class="img-fluid boss-daily-attack-used" alt="Daily attack used" />
+                <img loading="lazy" src="{{ $boss->dailyButtonImageUrl }}" class="img-fluid boss-daily-attack-used" alt="Daily attack used" />
             @else
                 <button type="button" class="btn btn-secondary btn-lg px-5 py-3" disabled>
                     <i class="fas fa-check mr-2"></i> Daily Attack Used

@@ -39,7 +39,7 @@
                             <td class="col-1">{!! Form::checkbox(isset($fieldName) && $fieldName ? $fieldName : 'stack_id[]', $awardRow->id, isset($selected) && in_array($awardRow->id, array_keys($selected)) ? true : false, ['class' => 'awardcase-checkbox']) !!}</td>
                             <td class="col-2">
                                 @if (isset($awardRow->award->image_url))
-                                    <img class="small-icon" src="{{ $awardRow->award->image_url }}">
+                                    <img loading="lazy" class="small-icon" src="{{ $awardRow->award->image_url }}">
                                 @endif {!! $awardRow->award->name !!}
                             <td class="col-4">{!! array_key_exists('data', $awardRow->data) ? ($awardRow->data['data'] ? $awardRow->data['data'] : 'N/A') : 'N/A' !!}</td>
                             <td class="col-3">{!! array_key_exists('notes', $awardRow->data) ? ($awardRow->data['notes'] ? $awardRow->data['notes'] : 'N/A') : 'N/A' !!}</td>

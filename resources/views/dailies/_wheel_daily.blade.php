@@ -3,14 +3,14 @@
 <!---
 <div class="text-center">
     @if($daily->has_image && !$wheel->backgroundUrl)
-    <img src="{{ $daily->dailyImageUrl }}" style="max-width:100%" alt="{{ $daily->name }}" />
+    <img loading="lazy" src="{{ $daily->dailyImageUrl }}" style="max-width:100%" alt="{{ $daily->name }}" />
     @endif
 </div>
 --->
 
 <div class="text-{{ $wheel->alignment }}" style="background-size:cover; background-image:url('{{$wheel->backgroundUrl}}');">
     <div class="row justify-content-center {{ $wheel->marginAlignment() }}" style="width:{{ $wheel->size }}px;height:50px;">
-        <img src="{{ $wheel->stopperUrl }}" style="max-height:50px;">
+        <img loading="lazy" src="{{ $wheel->stopperUrl }}" style="max-height:50px;">
     </div>
     <div id="#canvas-container" class="w-100 {{ $wheel->marginAlignment() }}" style="max-width:{{ $wheel->size }}px;max-height:{{ $wheel->size}}px;">
         <canvas class="@if($isDisabled) disabled @endif" id='canvas' width="{{ $wheel->size }}" height="{{ $wheel->size }}" 
@@ -65,7 +65,7 @@
             <div class="row w-100 p-0 m-auto">
                 @if($daily->progress_display =='all')
                 <div class="col-6">
-                    @if($reward->rewardImage)<div class="row justify-content-center"><img src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}" style="max-width:75px;width:100%;" /></div>@endif
+                    @if($reward->rewardImage)<div class="row justify-content-center"><img loading="lazy" src="{{ $reward->rewardImage }}" alt="{{ $reward->reward()->first()->name }}" style="max-width:75px;width:100%;" /></div>@endif
                     <div class="row justify-content-center">{{$reward->quantity}} {{$reward->reward()->first()->name}}</div>
 
                 </div>

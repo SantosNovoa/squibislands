@@ -26,7 +26,7 @@
                 <div class="card mb-3 p-3 h-100">
                     <div class="world-entry-image">
                         @isset($type->thumb_extension)
-                            <a href="{{ $type->thumbUrl }}" data-lightbox="entry" data-title="{{ $type->name }}"><img src="{{ $type->thumbUrl }}" class="world-entry-image mb-3 mw-100" /></a>
+                            <a href="{{ $type->thumbUrl }}" data-lightbox="entry" data-title="{{ $type->name }}"><img loading="lazy" src="{{ $type->thumbUrl }}" class="world-entry-image mb-3 mw-100" /></a>
                         @endisset
                     </div>
                     <h3>

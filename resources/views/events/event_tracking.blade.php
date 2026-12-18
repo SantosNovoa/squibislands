@@ -70,7 +70,7 @@
                         {!! $loop->remaining + 1 == $loop->count % 3 ? '<div class="my-auto col mobile-hide"></div>' : '' !!}
                         <div class="col-md-4 mb-3 text-center">
                             @if ($team->has_image)
-                                <img src="{{ $team->imageUrl }}" class="d-block mx-auto mb-2" alt="{{ $team->name }}" style="width: 300px; max-width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain;" />
+                                <img loading="lazy" src="{{ $team->imageUrl }}" class="d-block mx-auto mb-2" alt="{{ $team->name }}" style="width: 300px; max-width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: contain;" />
                             @endif
                             <h3>{{ $team->name }}</h3>
                             <p>

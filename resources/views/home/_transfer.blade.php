@@ -1,6 +1,6 @@
 <div class="transfer-row mb-2">
     @if ($transfer->character)
-        <div class="transfer-thumbnail"><a href="{{ $transfer->character->url }}"><img src="{{ $transfer->character->image->thumbnailUrl }}" class="img-thumbnail" alt="Thumbnail for {{ $transfer->character->fullName }}" /></a></div>
+        <div class="transfer-thumbnail"><a href="{{ $transfer->character->url }}"><img loading="lazy" src="{{ $transfer->character->image->thumbnailUrl }}" class="img-thumbnail" alt="Thumbnail for {{ $transfer->character->fullName }}" /></a></div>
     @endif
     <div class="transfer-info card ml-2">
         <div class="card-body">

@@ -1,7 +1,7 @@
 <div class="row world-entry">
     @if ($prompt->has_image)
         <div class="col-md-3 world-entry-image">
-            <img src="{{ $prompt->imageUrl }}" class="img-fluid" alt="{{ $prompt->name }}" style="filter: grayscale(100%);" />
+            <img loading="lazy" src="{{ $prompt->imageUrl }}" class="img-fluid" alt="{{ $prompt->name }}" style="filter: grayscale(100%);" />
         </div>
     @endif
     <div class="{{ $prompt->has_image ? 'col-md-9' : 'col-12' }}">

@@ -1209,6 +1209,106 @@ thead {
     vertical-align: middle;
 }
 
+/* ONE TABLE LOOK ACROSS THE SITE *************************************************************************
+   Every list of records matches the users table: a header band in --table-head-bg, then rows that
+   alternate between --table-row-striped-odd-bg and --table-row-striped-bg, divided by --border-color.
+   This covers real tables (.table, with or without .table-striped), the div-based .logs-table lists,
+   and the ubt-bottom / ubt-top row lists. */
+
+/* Real tables: stripe every .table, not only .table-striped */
+.table tbody tr:nth-of-type(odd) {
+    background-color: var(--table-row-striped-odd-bg) !important;
+}
+
+.table tbody tr:nth-of-type(even) {
+    background-color: var(--table-row-striped-bg) !important;
+}
+
+/* Compact tables use the same spacing as the users table, unless they hold form fields (editors) */
+.table-sm:not(:has(input, select, textarea)) th,
+.table-sm:not(:has(input, select, textarea)) td {
+    padding: 0.75rem;
+}
+
+/* .logs-table lists */
+.logs-table {
+    background-color: transparent;
+    font-weight: normal;
+}
+
+.logs-table .logs-table-header {
+    background: var(--table-head-bg) !important;
+    color: inherit;
+    border-top: none !important;
+    border-bottom: none !important;
+}
+
+.logs-table .logs-table-header .logs-table-cell {
+    font-weight: bold;
+}
+
+.logs-table .logs-table-header .logs-table-cell,
+.logs-table .logs-table-body .logs-table-cell {
+    /* taller rows like the users table; side padding stays small because the Bootstrap columns
+       already add gutters, and narrow columns (e.g. the Edit button column) need the room */
+    padding: 0.75rem 0.3rem;
+}
+
+/* Rows here sit directly in the list box, so Bootstrap's negative row margins would push the first and
+   last columns flush against its edges; without them the text is inset like the users table cells */
+.logs-table .logs-table-header > .row,
+.logs-table .logs-table-row > .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* The last column is often a narrow action column (e.g. the Edit button), so it gets no extra side padding;
+   the Bootstrap column gutter still keeps it off the edge */
+.logs-table .logs-table-body .row > [class*="col"]:last-child > .logs-table-cell {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.logs-table .logs-table-cell .btn {
+    white-space: nowrap;
+}
+
+.logs-table .logs-table-body > .logs-table-row {
+    background-color: var(--table-row-striped-odd-bg);
+}
+
+.logs-table .logs-table-body > .logs-table-row:nth-child(even) {
+    background-color: var(--table-row-striped-bg);
+}
+
+.logs-table .logs-table-body .logs-table-cell .inflow,
+.logs-table .logs-table-body .logs-table-cell .outflow {
+    top: 0;
+    margin-bottom: 0;
+}
+
+/* ubt-bottom (header) / ubt-top (row) lists */
+.row.ubt-bottom {
+    background-color: var(--table-head-bg);
+    border-bottom: none;
+    margin-top: 0 !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+    font-weight: bold;
+}
+
+.row.ubt-top {
+    background-color: var(--table-row-striped-odd-bg);
+    border-top: 1px solid var(--border-color);
+    margin-top: 0 !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+}
+
+.row.ubt-top:nth-child(odd) {
+    background-color: var(--table-row-striped-bg);
+}
+
 /* CARDS & PROFILE *******************************************************************************/
 
 .card {
@@ -1542,13 +1642,13 @@ tr.accountbound {
 
 .rarity-common {
     background-image:
-        url(../images/texture.png),
+        url(../images/texture.webp),
         linear-gradient(33deg, #32ade6, #b1f266, #5bd481, #2dcf71);
 }
 
 .rarity-rare {
     background-image:
-        url(../images/texture.png),
+        url(../images/texture.webp),
         linear-gradient(
             33deg,
             rgba(255, 87, 191, 1) 0%,
@@ -1560,7 +1660,7 @@ tr.accountbound {
 
 .rarity-legendary {
     background-image:
-        url(../images/texture.png),
+        url(../images/texture.webp),
         linear-gradient(
             33deg,
             rgba(76, 138, 245, 1) 0%,
@@ -1572,7 +1672,7 @@ tr.accountbound {
 
 .rarity-exclusive {
     background-image:
-        url(../images/texture.png),
+        url(../images/texture.webp),
         linear-gradient(
             33deg,
             rgba(242, 164, 131, 1) 0%,

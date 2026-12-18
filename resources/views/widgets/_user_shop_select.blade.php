@@ -13,7 +13,7 @@
 
             <div class="col-6 col-md-3">
                 @if (isset($stock->item->image_url))
-                    <img class="small-icon" src="{{ $stock->item->image_url }}" alt="{{ $stock->item->name }}">
+                    <img loading="lazy" class="small-icon" src="{{ $stock->item->image_url }}" alt="{{ $stock->item->name }}">
                 @endif
                 {!! $stock->item->name !!} - {{ $stock->stock_type }}
                 @if (!$stock->is_visible)

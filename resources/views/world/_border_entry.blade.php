@@ -4,7 +4,7 @@
             <div class="col-6 col-md-12">
                 <div class="user-avatar">
                     <a href="{{ $border->imageUrl }}" data-lightbox="entry" data-title="{{ $border->name }}" class=>
-                        <img src="{{ $border->imageUrl }}" class="world-entry-image" alt="{{ $border->name }}" />
+                        <img loading="lazy" src="{{ $border->imageUrl }}" class="world-entry-image" alt="{{ $border->name }}" />
                     </a>
                 </div>
             </div>

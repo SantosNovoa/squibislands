@@ -18,7 +18,7 @@
 
 <div class="text-center">
     @if($shop->shopImageUrl)
-        <img src="{{ $shop->shopImageUrl }}" style="max-width: 400px;" alt="{{ $shop->name }}" />
+        <img loading="lazy" src="{{ $shop->shopImageUrl }}" style="max-width: 400px;" alt="{{ $shop->name }}" />
     @endif
     <p>{!! $shop->parsed_description !!}</p>
 </div>
@@ -45,7 +45,7 @@
                         @foreach($chunk as $item)
                         <div class="col-sm-3 col-6 text-center inventory-item" data-id="{{ $item->pivot->id }}">
                             <div class="mb-1">
-                                <a href="#" class="inventory-stack"><img src="{{ $item->imageUrl }}" alt="{{ $item->name }}" /></a>
+                                <a href="#" class="inventory-stack"><img loading="lazy" src="{{ $item->imageUrl }}" alt="{{ $item->name }}" /></a>
                             </div>
                             <div>
                                 <a href="#" class="inventory-stack inventory-stack-name"><strong>{{ $item->name }}</strong></a>

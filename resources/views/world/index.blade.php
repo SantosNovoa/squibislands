@@ -12,7 +12,7 @@
         <div class="col-md-6">
             <div class="card mb-4">
                 <div class="card-body text-center">
-                    <img src="{{ asset('images/characters.png') }}" alt="Characters" />
+                    <img loading="lazy" src="{{ asset('images/characters.png') }}" alt="Characters" />
                     <h5 class="card-title">Characters</h5>
                 </div>
                 <ul class="list-group list-group-flush">
@@ -36,7 +36,7 @@
         <div class="col-md-6">
             <div class="card mb-4">
                 <div class="card-body text-center">
-                    <img src="{{ asset('images/inventory.png') }}" alt="Items, {{ ucfirst(__('awards.awards')) }} and Companions" />
+                    <img loading="lazy" src="{{ asset('images/inventory.png') }}" alt="Items, {{ ucfirst(__('awards.awards')) }} and Companions" />
                     <h5 class="card-title">Items, {{ ucfirst(__('awards.awards')) }} & Companions</h5>
                 </div>
                 <ul class="list-group list-group-flush">

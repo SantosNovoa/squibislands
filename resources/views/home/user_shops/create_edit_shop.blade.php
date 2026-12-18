@@ -89,7 +89,7 @@
 
         <div class="text-center">
             @if ($shop->has_image)
-                <img src="{{ $shop->shopImageUrl }}" style="max-width: 200px !important; max-height: 200px !important;"
+                <img loading="lazy" src="{{ $shop->shopImageUrl }}" style="max-width: 200px !important; max-height: 200px !important;"
                     alt="{{ $shop->name }}" />
             @endif
             <p>{!! $shop->parsed_description !!}</p>

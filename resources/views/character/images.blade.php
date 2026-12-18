@@ -25,7 +25,7 @@
                         <div class="text-center">
                             <a href="{{ $image->canViewFull(Auth::user() ?? null) && file_exists(public_path($image->imageDirectory . '/' . $image->fullsizeFileName)) ? $image->fullsizeUrl : $image->imageUrl }}" data-lightbox="entry"
                                 data-title="{{ $character->fullName }} [#{{ $image->id }}] {{ $image->canViewFull(Auth::user() ?? null) && file_exists(public_path($image->imageDirectory . '/' . $image->fullsizeFileName)) ? ' : Full-size Image' : '' }}">
-                                <img src="{{ $image->canViewFull(Auth::user() ?? null) && file_exists(public_path($image->imageDirectory . '/' . $image->fullsizeFileName)) ? $image->fullsizeUrl : $image->imageUrl }}" class="image"
+                                <img loading="lazy" src="{{ $image->canViewFull(Auth::user() ?? null) && file_exists(public_path($image->imageDirectory . '/' . $image->fullsizeFileName)) ? $image->fullsizeUrl : $image->imageUrl }}" class="image"
                                     alt="{{ $image->character->fullName }}" />
                             </a>
                         </div>
@@ -56,7 +56,7 @@
     <ul class="row nav image-nav mb-2" @if ($canManage) id="sortable" @endif>
         @foreach ($character->images($user)->get() as $image)
             <li class="col-md-3 col-6 text-center nav-item sort-item" data-id="{{ $image->id }}">
-                <a id="thumbnail-{{ $image->id }}" data-toggle="tab" href="#image-{{ $image->id }}" role="tab" class="{{ $image->id == $character->character_image_id ? 'active' : '' }}"><img src="{{ $image->thumbnailUrl }}"
+                <a id="thumbnail-{{ $image->id }}" data-toggle="tab" href="#image-{{ $image->id }}" role="tab" class="{{ $image->id == $character->character_image_id ? 'active' : '' }}"><img loading="lazy" src="{{ $image->thumbnailUrl }}"
                         class="img-thumbnail" alt="Thumbnail for {{ $image->character->fullName }}" /></a>
             </li>
         @endforeach

@@ -6,7 +6,7 @@
                     @foreach ($categoryItems as $itemtype)
                         <div class="align-items-center character-items-info-container">
                             <a href="{{ $itemtype->first()->url ?? '#'  }}">
-                                <img src="{{ $itemtype->first()->imageUrl }}"  alt="{{ $itemtype->first()->name }}" class="rounded img-fluid character-item-img" />
+                                <img loading="lazy" src="{{ $itemtype->first()->imageUrl }}"  alt="{{ $itemtype->first()->name }}" class="rounded img-fluid character-item-img" />
                             </a>
                             <div class="items-text-container d-flex justify-content-center" style="gap: 5px;">
                                 <span>{{ $itemtype->first()->name }} x{{ $itemtype->sum('pivot.count') }}</span>

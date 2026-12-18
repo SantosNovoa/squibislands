@@ -11,7 +11,7 @@
 <div class="{{ $colClass ?? 'col-md-3 col-6' }} mb-3 text-center">
     <div class="shop-image">
         @if ($hasImage)
-            <a href="{{ $url }}"><img src="{{ asset('images/' . $filename) }}?v={{ filemtime(public_path('images/' . $filename)) }}" alt="{{ $label }}" /></a>
+            <a href="{{ $url }}"><img loading="lazy" src="{{ asset('images/' . $filename) }}?v={{ filemtime(public_path('images/' . $filename)) }}" alt="{{ $label }}" /></a>
         @endif
     </div>
     <div class="shop-name mt-1">

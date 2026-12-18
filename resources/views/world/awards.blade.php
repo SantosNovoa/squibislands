@@ -59,7 +59,7 @@
                     @if ($award->has_image)
                         <div class="card-header text-center">
                             <a href="{{ $award->idUrl }}">
-                                <img src="{{ $award->imageUrl }}" class="img-fluid">
+                                <img loading="lazy" src="{{ $award->imageUrl }}" class="img-fluid">
                             </a>
                         </div>
                     @endif

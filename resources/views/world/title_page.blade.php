@@ -20,7 +20,7 @@
                 <div class="card-body">
                     <div class="row world-entry">
                         @if ($title->imageUrl)
-                            <div class="col-md-3 world-entry-image"><a href="{{ $title->imageUrl }}" data-lightbox="entry" data-title="{{ $title->title }}"><img src="{{ $title->imageUrl }}" class="world-entry-image" alt="{{ $title->title }}" /></a></div>
+                            <div class="col-md-3 world-entry-image"><a href="{{ $title->imageUrl }}" data-lightbox="entry" data-title="{{ $title->title }}"><img loading="lazy" src="{{ $title->imageUrl }}" class="world-entry-image" alt="{{ $title->title }}" /></a></div>
                         @endif
                         <div class="{{ $title->imageUrl ? 'col-md-9' : 'col-12' }}">
                             <h1>

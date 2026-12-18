@@ -54,7 +54,7 @@
             @if ($submission->id && isset($submission->hash) && $submission->hash)
                 <div class="card mb-2" id="existingImage">
                     <div class="card-body text-center">
-                        <img src="{{ $submission->imageUrl }}" style="max-width:100%; max-height:60vh;" alt="Image submission" />
+                        <img loading="lazy" src="{{ $submission->imageUrl }}" style="max-width:100%; max-height:60vh;" alt="Image submission" />
                     </div>
                 </div>
             @endif

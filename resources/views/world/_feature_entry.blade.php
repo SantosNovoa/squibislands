@@ -2,7 +2,7 @@
     @if ($feature->has_image)
         <div class="col-md-3 world-entry-image">
             <a href="{{ $feature->imageUrl }}" data-lightbox="entry" data-title="{{ $feature->name }}">
-                <img src="{{ $feature->imageUrl }}" class="world-entry-image" alt="{{ $feature->name }}" />
+                <img loading="lazy" src="{{ $feature->imageUrl }}" class="world-entry-image" alt="{{ $feature->name }}" />
             </a>
         </div>
     @endif

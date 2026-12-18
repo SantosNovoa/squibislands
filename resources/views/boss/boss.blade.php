@@ -30,7 +30,7 @@
             <div class="card-body">
                 @if ($boss->has_image)
                 <div class="boss-img-container w-100 d-flex justify-content-center">
-                    <img src="{{ $boss->getCurrentImage() }}" class="img-thumbnail mb-3 img-fluid">
+                    <img loading="lazy" src="{{ $boss->getCurrentImage() }}" class="img-thumbnail mb-3 img-fluid">
                 </div>
                 @endif
                 @if ($boss->type == 'User')

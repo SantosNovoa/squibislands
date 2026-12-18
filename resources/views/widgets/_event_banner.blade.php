@@ -30,7 +30,7 @@
                         <a href="{{ $banner->linkUrl }}" class="si-event-banner-link">
                     @endif
 
-                    <img src="{{ $banner->imageUrl }}" alt="{{ $banner->name }}" class="si-event-banner-img d-block w-100">
+                    <img loading="lazy" src="{{ $banner->imageUrl }}" alt="{{ $banner->name }}" class="si-event-banner-img d-block w-100">
 
                     @if ($banner->show_name)
                         <h2 class="si-event-banner-title mb-0">{{ $banner->name }}</h2>

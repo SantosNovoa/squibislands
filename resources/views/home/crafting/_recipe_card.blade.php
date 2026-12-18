@@ -5,7 +5,7 @@
     <div class="card-body text-center">
         @if(isset($recipe->image_url))
             <div class="text-center mb-3">
-                <img src="{{ $recipe->imageUrl }}" class="recipe-image">
+                <img loading="lazy" src="{{ $recipe->imageUrl }}" class="recipe-image">
             </div>
         @endif
         <div class="row">

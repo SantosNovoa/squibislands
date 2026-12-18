@@ -1,7 +1,7 @@
 <div class="col-md-3 col-6 mb-3 text-center">
     <div class="shop-image">
         @if ($shop->has_image)
-            <a href="{{ $shop->url }}"><img src="{{ $shop->shopImageUrl }}" alt="{{ $shop->name }}" /></a>
+            <a href="{{ $shop->url }}"><img loading="lazy" src="{{ $shop->shopImageUrl }}" alt="{{ $shop->name }}" /></a>
         @endif
     </div>
     <div class="shop-name mt-1">

@@ -2,7 +2,7 @@
     @if ($species->speciesImageUrl)
         <div class="col-md-3 world-entry-image">
             <a href="{{ $species->speciesImageUrl }}" data-lightbox="entry" data-title="{{ $species->name }}">
-                <img src="{{ $species->speciesImageUrl }}" class="world-entry-image" alt="{{ $species->name }}" />
+                <img loading="lazy" src="{{ $species->speciesImageUrl }}" class="world-entry-image" alt="{{ $species->name }}" />
             </a>
         </div>
     @endif

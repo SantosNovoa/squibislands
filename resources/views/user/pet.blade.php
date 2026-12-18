@@ -33,7 +33,7 @@
 
     <div class="row world-entry">
         <div class="col-md-3 world-entry-image">
-            <img class="img-fluid rounded mb-2" src="{{ $pet->pet->VariantImage($pet->id) }}" data-toggle="tooltip" title="{{ $pet->pet_name ?? $pet->pet->name }}" alt="{{ $pet->pet_name ?? $pet->pet->name }}" />
+            <img loading="lazy" class="img-fluid rounded mb-2" src="{{ $pet->pet->VariantImage($pet->id) }}" data-toggle="tooltip" title="{{ $pet->pet_name ?? $pet->pet->name }}" alt="{{ $pet->pet_name ?? $pet->pet->name }}" />
         </div>
         <div class="col-md-9">
             <div class="row col-12 world-entry-text">
@@ -41,7 +41,7 @@
                     @if ($pet->character)
                         <h2 class="h5">Attached to {{ $pet->character->fullName }}</h2>
                         <a href="{{ $pet->character->url }}">
-                            <img src="{{ $pet->character->image->thumbnailUrl }}" class="rounded img-thumbnail mb-2" alt="Thumbnail for {{ $pet->character->fullName }}" />
+                            <img loading="lazy" src="{{ $pet->character->image->thumbnailUrl }}" class="rounded img-thumbnail mb-2" alt="Thumbnail for {{ $pet->character->fullName }}" />
                         </a>
                         @if ($namespace)
                             @if (Auth::check() && Auth::user()->id == $pet->character->user_id && $pet->canBond())

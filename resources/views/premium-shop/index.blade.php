@@ -33,7 +33,7 @@
                             <div class="col-sm-3 col-6 text-center inventory-item d-flex flex-column justify-content-end mb-3" data-id="{{ $product->id }}">
                                 <div class="mb-1">
                                     @if ($product->imageUrl)
-                                        <img src="{{ $product->imageUrl }}" alt="{{ $product->name }}" style="max-height: 200px;">
+                                        <img loading="lazy" src="{{ $product->imageUrl }}" alt="{{ $product->name }}" style="max-height: 200px;">
                                     @endif
                                 </div>
                                 <div>
@@ -67,9 +67,9 @@
                             <div class="col-sm-3 col-6 text-center inventory-item d-flex flex-column justify-content-end mb-3" data-id="{{ $product->id }}">
                                 <div class="mb-1">
                                     @if ($product->imageUrl)
-                                        <img src="{{ $product->imageUrl }}" alt="{{ $product->name }}" style="max-height: 200px;">
+                                        <img loading="lazy" src="{{ $product->imageUrl }}" alt="{{ $product->name }}" style="max-height: 200px;">
                                     @elseif (optional($product->rewardable)->imageUrl)
-                                        <img src="{{ $product->rewardable->imageUrl }}" alt="{{ $product->name }}" style="max-height: 200px;">
+                                        <img loading="lazy" src="{{ $product->rewardable->imageUrl }}" alt="{{ $product->name }}" style="max-height: 200px;">
                                     @endif
                                 </div>
                                 <div>

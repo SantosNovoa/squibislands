@@ -23,7 +23,7 @@
                         @if ($boss->imageUrl)
                             <div class="col-md-3 world-entry-image">
                                 <a href="{{ $boss->imageUrl }}" data-lightbox="entry" data-title="{{ $boss->name }}">
-                                    <img src="{{ $boss->imageUrl }}" class="world-entry-image" alt="{{ $boss->name }}" />
+                                    <img loading="lazy" src="{{ $boss->imageUrl }}" class="world-entry-image" alt="{{ $boss->name }}" />
                                 </a>
                             </div>
                         @endif
@@ -63,7 +63,7 @@
                                             @foreach ($sortedStages as $health => $stageImage)
                                                 <div class="col-md-2">
                                                     <a href="{{ $stageImage['image'] }}" data-lightbox="entry" data-title="{{ $health }}">
-                                                        <img src="{{ $stageImage['image'] }}" class="img-fluid my-auto" alt="{{ $health }}" />
+                                                        <img loading="lazy" src="{{ $stageImage['image'] }}" class="img-fluid my-auto" alt="{{ $health }}" />
                                                     </a>
                                                     <div class="text-center mt-2">
                                                         {{ $health }}% Health

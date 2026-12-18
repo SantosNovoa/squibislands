@@ -43,7 +43,7 @@
                     <div class="card-body inventory-body text-center">
                         <div class="mb-1">
                             <a href="{{ $pet->pageUrl() }}" class="inventory-stack">
-                                <img src="{{ $pet->pet->variantImage($pet->id) }}" class="rounded img-fluid" />
+                                <img loading="lazy" src="{{ $pet->pet->variantImage($pet->id) }}" class="rounded img-fluid" />
                             </a>
                         </div>
                         <div>

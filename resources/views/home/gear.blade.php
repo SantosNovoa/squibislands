@@ -23,7 +23,7 @@
                         @foreach ($chunk as $gearId => $stack)
                             <div class="col-sm-3 col-6 text-center inventory-item" data-id="{{ $stack->pivot->id }}" data-name="{{ $user->name }}'s {{ $stack->name }}">
                                 <div class="mb-1">
-                                    <a href="#" class="inventory-gear"><img src="{{ $stack->imageUrl }}" /></a>
+                                    <a href="#" class="inventory-gear"><img loading="lazy" src="{{ $stack->imageUrl }}" /></a>
                                 </div>
                                 <div>
                                     <a href="#" class="inventory-gear inventory-gear-name">{{ $stack->name }}</a>

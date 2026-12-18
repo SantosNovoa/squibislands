@@ -74,7 +74,7 @@
                     <div class="col-8">
                         <a href="{{ url('event-tracking') }}">
                             @if ($user->settings->team->has_image)
-                                <img src="{{ $user->settings->team->imageUrl }}" class="mw-100" style="max-height: 1.5em;" alt="{{ $user->settings->team->name }}" />
+                                <img loading="lazy" src="{{ $user->settings->team->imageUrl }}" class="mw-100" style="max-height: 1.5em;" alt="{{ $user->settings->team->name }}" />
                             @endif
                             {{ $user->settings->team->name }}
                         </a>
@@ -119,7 +119,7 @@
                             @foreach($items as $item)
                                 <div class="col-md-3 col-6 profile-inventory-item">
                                     @if($item->imageUrl)
-                                        <img src="{{ $item->imageUrl }}" data-toggle="tooltip" title="{{ $item->name }}" alt="{{ $item->name }}"/>
+                                        <img loading="lazy" src="{{ $item->imageUrl }}" data-toggle="tooltip" title="{{ $item->name }}" alt="{{ $item->name }}"/>
                                     @else
                                         <p>{{ $item->name }}</p>
                                     @endif
@@ -145,7 +145,7 @@
                     @foreach ($awards as $award)
                         <div class="col-md-3 col-6 profile-inventory-item">
                             @if ($award->imageUrl)
-                                <img src="{{ $award->imageUrl }}" class="img-fluid h-100 object-fit-cover" data-toggle="tooltip" title="{{ $award->name }}" />
+                                <img loading="lazy" src="{{ $award->imageUrl }}" class="img-fluid h-100 object-fit-cover" data-toggle="tooltip" title="{{ $award->name }}" />
                             @else
                                 <p>{{ $award->name }}</p>
                             @endif
@@ -169,7 +169,7 @@
                         @foreach ($pets as $pet)
                             <div class="col profile-inventory-item">
                                 <a href="{{ url($user->url . '/pets') }}" class="inventory-stack">
-                                    <img class="img-fluid" src="{{ $pet->VariantImage($pet->pivot->id) }}" data-toggle="tooltip" title="{{ $pet->pivot->pet_name ? $pet->pivot->pet_name . ' (' . $pet->name . ')' : $pet->name }}"
+                                    <img loading="lazy" class="img-fluid" src="{{ $pet->VariantImage($pet->pivot->id) }}" data-toggle="tooltip" title="{{ $pet->pivot->pet_name ? $pet->pivot->pet_name . ' (' . $pet->name . ')' : $pet->name }}"
                                         alt="{{ $pet->pivot->pet_name ? $pet->pivot->pet_name . ' (' . $pet->name . ')' : $pet->name }}" />
                                 </a>
                             </div>
@@ -191,7 +191,7 @@
                         @foreach ($armours as $armour)
                             <div class="col-md-3 col-6 profile-inventory-item">
                                 @if ($armour->imageUrl)
-                                    <img src="{{ $armour->imageUrl }}" data-toggle="tooltip" title="{{ $armour->name }}" alt="{{ $armour->name }}" />
+                                    <img loading="lazy" src="{{ $armour->imageUrl }}" data-toggle="tooltip" title="{{ $armour->name }}" alt="{{ $armour->name }}" />
                                 @else
                                     <p>{{ $armour->name }}</p>
                                 @endif
@@ -221,7 +221,7 @@
         @foreach ($chunk as $character)
             <div class="col-md-3 col-6 text-center">
                 <div>
-                    <a href="{{ $character->url }}"><img src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="{{ $character->fullName }}" /></a>
+                    <a href="{{ $character->url }}"><img loading="lazy" src="{{ $character->image->thumbnailUrl }}" class="img-thumbnail" alt="{{ $character->fullName }}" /></a>
                 </div>
                 <div class="mt-1">
                     <a href="{{ $character->url }}" class="h5 mb-0">

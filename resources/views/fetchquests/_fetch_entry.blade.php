@@ -10,7 +10,7 @@
     </div>
     @if ($fetch->has_image)
         <div class="shop-image">
-            <img src="{{ $fetch->imageUrl }}" class="fetch-questgiver-image" alt="{{ $fetch->name }}" />
+            <img loading="lazy" src="{{ $fetch->imageUrl }}" class="fetch-questgiver-image" alt="{{ $fetch->name }}" />
         </div>
     @endif
 
@@ -30,7 +30,7 @@
     @if ($fetch->fetchItem)
         @if ($fetch->fetchItem->imageUrl)
             <div>
-                <a href="{{ $fetch->fetchItem->url }}"><img src="{{ $fetch->fetchItem->imageUrl }}" class="fetch-item-image" alt="{{ $fetch->fetchItem->name }}" /></a>
+                <a href="{{ $fetch->fetchItem->url }}"><img loading="lazy" src="{{ $fetch->fetchItem->imageUrl }}" class="fetch-item-image" alt="{{ $fetch->fetchItem->name }}" /></a>
             </div>
         @endif
         <div class="mt-1">

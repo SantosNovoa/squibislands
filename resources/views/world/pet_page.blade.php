@@ -29,7 +29,7 @@
             <div class="row world-entry">
                 @if ($pet->imageUrl)
                     <div class="col-md-3 world-entry-image"><a href="{{ $pet->imageUrl }}" data-lightbox="entry" data-title="{{ $pet->name }}">
-                            <img src="{{ $pet->imageUrl }}" class="world-entry-image" alt="{{ $pet->name }}" />
+                            <img loading="lazy" src="{{ $pet->imageUrl }}" class="world-entry-image" alt="{{ $pet->name }}" />
                         </a></div>
                 @endif
                 <div class="{{ $pet->imageUrl ? 'col-md-9' : 'col-12' }}">
@@ -56,7 +56,7 @@
                                 <div class="col">
                                     @if ($variant->has_image)
                                         <a href="{{ $variant->imageUrl }}" data-lightbox="entry" data-title="{{ $variant->variant_name }}">
-                                            <img src="{{ $variant->imageUrl }}" class="img-fluid" alt="{{ $variant->variant_name }}" data-toggle="tooltip" data-title="{{ ucfirst($variant->variant_name) }}" style="max-height:200px" />
+                                            <img loading="lazy" src="{{ $variant->imageUrl }}" class="img-fluid" alt="{{ $variant->variant_name }}" data-toggle="tooltip" data-title="{{ ucfirst($variant->variant_name) }}" style="max-height:200px" />
                                         </a>
                                     @else
                                         {{ $variant->name }}
@@ -76,7 +76,7 @@
                                     <div class="card h-100 mb-3 border-0">
                                         <div class="card-body text-center">
                                             <a href="{{ $evolution->imageUrl }}" data-lightbox="entry" data-title="{{ $evolution->evolution_name }}">
-                                                <img src="{{ $evolution->imageUrl }}" class="img-fluid" style="max-height: 10em;" alt="{{ $evolution->evolution_name }}" data-toggle="tooltip" data-title="{{ $evolution->evolution_name }}"
+                                                <img loading="lazy" src="{{ $evolution->imageUrl }}" class="img-fluid" style="max-height: 10em;" alt="{{ $evolution->evolution_name }}" data-toggle="tooltip" data-title="{{ $evolution->evolution_name }}"
                                                     style="max-height:200px" />
                                             </a>
                                             <div class="h5 my-2">

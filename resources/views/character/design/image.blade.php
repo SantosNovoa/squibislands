@@ -18,14 +18,14 @@
                     <div class="col-md-6">
                         <h3 class="text-center">Main Image</h3>
                         <div class="text-center">
-                            <a href="{{ $request->imageUrl }}?v={{ $request->updated_at->timestamp }}" data-lightbox="entry" data-title="Request #{{ $request->id }}"><img src="{{ $request->imageUrl }}?v={{ $request->updated_at->timestamp }}" class="mw-100"
+                            <a href="{{ $request->imageUrl }}?v={{ $request->updated_at->timestamp }}" data-lightbox="entry" data-title="Request #{{ $request->id }}"><img loading="lazy" src="{{ $request->imageUrl }}?v={{ $request->updated_at->timestamp }}" class="mw-100"
                                     alt="Request {{ $request->id }}" /></a>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <h3 class="text-center">Thumbnail Image</h3>
                         <div class="text-center">
-                            <a href="{{ $request->thumbnailUrl }}?v={{ $request->updated_at->timestamp }}" data-lightbox="entry" data-title="Request #{{ $request->id }} thumbnail"><img
+                            <a href="{{ $request->thumbnailUrl }}?v={{ $request->updated_at->timestamp }}" data-lightbox="entry" data-title="Request #{{ $request->id }} thumbnail"><img loading="lazy"
                                     src="{{ $request->thumbnailUrl }}?v={{ $request->updated_at->timestamp }}" class="mw-100" alt="Thumbnail for request {{ $request->id }}" /></a>
                         </div>
                     </div>
@@ -108,7 +108,7 @@
             <div class="card mb-3" id="thumbnailCrop">
                 <div class="card-body">
                     <div id="cropSelect">Select an image to use the thumbnail cropper.</div>
-                    <img src="{{ $request->imageUrl }}" id="cropper" class="hide" alt="" />
+                    <img loading="lazy" src="{{ $request->imageUrl }}" id="cropper" class="hide" alt="" />
                     {!! Form::hidden('x0', null, ['id' => 'cropX0']) !!}
                     {!! Form::hidden('x1', null, ['id' => 'cropX1']) !!}
                     {!! Form::hidden('y0', null, ['id' => 'cropY0']) !!}

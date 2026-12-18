@@ -5,7 +5,7 @@
     @if ($imageUrl)
         <div class="col-md-3 world-entry-image">
             <a href="{{ $imageUrl }}" data-lightbox="entry" data-title="{{ $name }}">
-                <img src="{{ $imageUrl }}" class="world-entry-image" alt="{{ $name }}" />
+                <img loading="lazy" src="{{ $imageUrl }}" class="world-entry-image" alt="{{ $name }}" />
             </a>
         </div>
     @endif

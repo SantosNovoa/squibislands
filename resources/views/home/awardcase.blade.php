@@ -23,7 +23,7 @@
                         @foreach ($chunk as $awardId => $stack)
                             <div class="col-sm-3 col-6 text-center awardcase-award" data-id="{{ $stack->first()->pivot->id }}" data-name="{{ $user->name }}'s {{ $stack->first()->name }}">
                                 <div class="mb-1">
-                                    <a href="#" class="awardcase-stack {{ $stack->first()->is_featured ? 'alert alert-success' : '' }}"><img src="{{ $stack->first()->imageUrl }}" alt="{{ $stack->first()->name }}" class="mw-100" /></a>
+                                    <a href="#" class="awardcase-stack {{ $stack->first()->is_featured ? 'alert alert-success' : '' }}"><img loading="lazy" src="{{ $stack->first()->imageUrl }}" alt="{{ $stack->first()->name }}" class="mw-100" /></a>
                                 </div>
                                 <div>
                                     <a href="#" class="awardcase-stack awardcase-stack-name">{{ $stack->first()->name }}
@@ -78,7 +78,7 @@
                         <div class="card-body row mb-3">
                             @if ($award->imageUrl)
                                 <div class="col-md-3 world-entry-image border-right">
-                                    <a href="{{ $award->imageUrl }}" data-lightbox="entry" data-title="{{ $award->name }}"><img src="{{ $award->imageUrl }}" class="world-entry-image img-fluid" /></a>
+                                    <a href="{{ $award->imageUrl }}" data-lightbox="entry" data-title="{{ $award->name }}"><img loading="lazy" src="{{ $award->imageUrl }}" class="world-entry-image img-fluid" /></a>
                                 </div>
                             @endif
                             <div class="{{ $award->imageUrl ? 'col-md-9' : 'col-md-12' }}">

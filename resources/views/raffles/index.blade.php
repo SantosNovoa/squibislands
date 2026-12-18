@@ -85,10 +85,10 @@
                                                                         <div class="mb-2">
                                                                             @if ($isCharacter)
                                                                                 <a href="{{ $asset->url }}">
-                                                                                    <img class="border rounded img-fluid" src="{{ $imageUrl }}" alt="{{ $asset->fullName }}" style="width: 150px; height: 150px;"/>
+                                                                                    <img loading="lazy" class="border rounded img-fluid" src="{{ $imageUrl }}" alt="{{ $asset->fullName }}" style="width: 150px; height: 150px;"/>
                                                                                 </a>
                                                                             @else
-                                                                                <img class="border rounded img-fluid" src="{{ $imageUrl }}" alt="{{ $asset->name }}" style="width: 150px; height: 150px;"/>
+                                                                                <img loading="lazy" class="border rounded img-fluid" src="{{ $imageUrl }}" alt="{{ $asset->name }}" style="width: 150px; height: 150px;"/>
                                                                             @endif
                                                                         </div>
                                                                     @endif

@@ -7,6 +7,7 @@ function loadModal(url, title) {
             $( "#modal" ).find('.modal-body').html( msg + xhr.status + " " + xhr.statusText );
         }
         else {
+            wrapResponsiveTables(document.getElementById('modal'));
             $('#modal [data-toggle=tooltip]').tooltip({html: true});
             $('#modal [data-toggle=toggle]').bootstrapToggle();
             $('#modal .cp').colorpicker({
@@ -22,3 +23,21 @@ function loadModal(url, title) {
     });
     $('#modal').modal('show');
 }
+/**
+ * Wraps each .table in a .table-responsive box so wide tables scroll sideways on phones
+ * instead of being cut off by the content area. Tables that hold form fields (admin editors)
+ * are left alone, since the scroll box would clip their dropdowns.
+ */
+function wrapResponsiveTables(root) {
+    $(root || document).find('table.table').each(function () {
+        var $table = $(this);
+        if ($table.closest('.table-responsive').length || $table.find('input, select, textarea').length) {
+            return;
+        }
+        $table.wrap('<div class="table-responsive"></div>');
+    });
+}
+
+$(function () {
+    wrapResponsiveTables(document);
+});

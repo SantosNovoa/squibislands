@@ -10,7 +10,7 @@
     <h1>World</h1>
 
     <div class="card-body text-center">
-        <img src="{{ asset('images/account.png') }}" />
+        <img loading="lazy" src="{{ asset('images/account.png') }}" />
         <h5 class="card-title">Levels</h5>
     </div>
     <ul class="list-group list-group-flush">
