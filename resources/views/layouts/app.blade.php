@@ -44,31 +44,24 @@
     <meta name="robots" content="noimageai">
 
     <!-- Scripts -->
+    {{-- jQuery/Bootstrap (app.js), site.js and selectize load right away, since page scripts call them as the page is read.
+         Everything else is deferred: it still runs before any $(document).ready() code, but no longer holds up the first paint. --}}
     <script src="{{ asset('js/app.js') }}"></script>
     <script src="{{ asset('js/site.js') . '?v=' . filemtime(public_path('js/site.js')) }}"></script>
-    <script src="{{ asset('js/jquery-ui.min.js') }}"></script>
-    <script src="{{ asset('js/bootstrap4-toggle.min.js') }}"></script>
-    <script src="{{ asset('js/tinymce.min.js') }}"></script>
-    <script src="{{ asset('js/jquery.tinymce.min.js') }}"></script>
-    <script>
-        // Turn on the browser's built-in spell check for every TinyMCE editor on the site.
-        // contextmenu: false lets right-click show the browser's spelling suggestions instead of TinyMCE's menu.
-        tinymce.overrideDefaults({
-            browser_spellcheck: true,
-            contextmenu: false,
-        });
-    </script>
-    <script src="{{ asset('js/lightbox.min.js') }}"></script>
-    <script src="{{ asset('js/bootstrap-colorpicker.min.js') }}"></script>
-    <script src="{{ asset('js/bs-custom-file-input.min.js') }}"></script>
     <script src="{{ asset('js/selectize.min.js') }}"></script>
-    <script src="{{ asset('js/jquery-ui-timepicker-addon.js') }}"></script>
-    <script src="{{ asset('js/croppie.min.js') }}"></script>
-    <script src="{{ asset('js/jquery.ui.touch-punch.min.js') }}"></script>
-
-    <!-- Scripts for wheel of fortune dailies -->
-    <script src="{{ asset('js/winwheel.min.js') }}"></script>
-    <script src="{{ asset('js/tweenmax.min.js') }}"></script>
+    <script defer src="{{ asset('js/jquery-ui.min.js') }}"></script>
+    <script defer src="{{ asset('js/bootstrap4-toggle.min.js') }}"></script>
+    <script defer src="{{ asset('js/tinymce.min.js') }}"></script>
+    <script defer src="{{ asset('js/jquery.tinymce.min.js') }}"></script>
+    {{-- Turns on the browser's built-in spell check for every TinyMCE editor (deferred so it runs right after TinyMCE loads) --}}
+    <script defer src="{{ asset('js/tinymce-defaults.js') }}"></script>
+    <script defer src="{{ asset('js/lightbox.min.js') }}"></script>
+    <script defer src="{{ asset('js/bootstrap-colorpicker.min.js') }}"></script>
+    <script defer src="{{ asset('js/bs-custom-file-input.min.js') }}"></script>
+    <script defer src="{{ asset('js/jquery-ui-timepicker-addon.js') }}"></script>
+    <script defer src="{{ asset('js/croppie.min.js') }}"></script>
+    <script defer src="{{ asset('js/jquery.ui.touch-punch.min.js') }}"></script>
+    {{-- Winwheel and TweenMax are only loaded on the wheel daily page (dailies/_wheel_daily) --}}
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.gstatic.com">

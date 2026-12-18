@@ -209,14 +209,17 @@
             }
         });
 
-        $("#datepicker2").datetimepicker({
-            dateFormat: "yy-mm-dd",
-            timeFormat: 'HH:mm:ss',
-        });
+        // The date-time picker script is deferred, so set these up once the page is ready
+        $(function() {
+            $("#datepicker2").datetimepicker({
+                dateFormat: "yy-mm-dd",
+                timeFormat: 'HH:mm:ss',
+            });
 
-        $("#datepicker3").datetimepicker({
-            dateFormat: "yy-mm-dd",
-            timeFormat: 'HH:mm:ss',
+            $("#datepicker3").datetimepicker({
+                dateFormat: "yy-mm-dd",
+                timeFormat: 'HH:mm:ss',
+            });
         });
 
         // edit stock function

@@ -77,6 +77,8 @@
 </div>
 @endif
 @section('scripts')
+<script src="{{ asset('js/winwheel.min.js') }}"></script>
+<script src="{{ asset('js/tweenmax.min.js') }}"></script>
 <script>
 
     // initialize the wheel!
