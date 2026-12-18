@@ -79,9 +79,9 @@
 
 	function ResetHintHtml(el) {
 		let s = ResetHintSecondsUntil();
-		let html = '<strong>Dailies reset</strong> at midnight ET<br>in ' + ResetHintDuration(s.daily) + ResetHintLocal(s.daily, false);
+		let html = 'Dailies reset in ' + ResetHintDuration(s.daily) + ResetHintLocal(s.daily, false);
 		if ($(el).data('weekly') == 1) {
-			html += '<br><br><strong>Weekly dailies reset</strong> Monday at midnight ET<br>in ' + ResetHintDuration(s.weekly) + ResetHintLocal(s.weekly, true);
+			html += '<br>Weekly dailies reset in ' + ResetHintDuration(s.weekly) + ResetHintLocal(s.weekly, true);
 		}
 		return html;
 	}

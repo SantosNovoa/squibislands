@@ -6,14 +6,10 @@
 @endphp
 <div class="nav-container">
     <div class="clock-container">
-        <div class="clock-reset-hint" tabindex="0" role="button" aria-label="When dailies reset" data-weekly="{{ $hasWeeklyDailies ? 1 : 0 }}">
-            <i class="far fa-clock" aria-hidden="true"></i>
-        </div>
-        <div class="time">
-
-        </div>
-        <div class="am-pm">
-
+        <div class="clock-reset-hint" tabindex="0" role="button" data-weekly="{{ $hasWeeklyDailies ? 1 : 0 }}">
+            <div class="time"></div>
+            <div class="am-pm"></div>
+            <div class="clock-reset-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
         </div>
     </div>
     <nav class="navbar navbar-expand-md navbar-dark bg-dark" id="headerNav">
@@ -347,14 +343,10 @@
                         </li>
                     @endguest
                     <div class="clock-currency-container-mobile-view justify-content-center">
-                        <div class="clock-reset-hint" tabindex="0" role="button" aria-label="When dailies reset" data-weekly="{{ $hasWeeklyDailies ? 1 : 0 }}">
-                            <i class="far fa-clock" aria-hidden="true"></i>
-                        </div>
-                        <div class="time bg-transparent">
-
-                        </div>
-                        <div class="am-pm bg-transparent">
-
+                        <div class="clock-reset-hint" tabindex="0" role="button" data-weekly="{{ $hasWeeklyDailies ? 1 : 0 }}">
+                            <div class="time bg-transparent"></div>
+                            <div class="am-pm bg-transparent"></div>
+                            <div class="clock-reset-icon"><i class="fa-solid fa-clock" aria-hidden="true"></i></div>
                         </div>
                         @if (Auth::check())
                             <div class="currency-container-mobile-view d-flex align-items-center">

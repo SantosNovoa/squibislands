@@ -430,19 +430,40 @@ nav {
     border-radius: 0 var(--radius-lg) 0 0;
 }
 
-/* Clock icon in front of the time: hover or tap it for when dailies reset */
+/* Hover or tap the clock for when dailies reset. The dashed underline and clock icon show it's hoverable. */
 .clock-reset-hint {
     display: flex;
-    align-items: center;
-    padding: 8px 4px 8px 10px;
-    background-color: var(--clock-bg);
-    color: white;
-    border-radius: var(--radius-lg) 0 0;
-    cursor: pointer;
+    cursor: help;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
 }
 
-.clock-reset-hint + .time {
+.clock-reset-hint .time,
+.clock-reset-hint .am-pm {
+    text-decoration: underline dashed rgba(255, 255, 255, 0.6);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.clock-reset-hint:hover .time,
+.clock-reset-hint:hover .am-pm,
+.clock-reset-hint:focus-visible .time,
+.clock-reset-hint:focus-visible .am-pm {
+    text-decoration-color: white;
+}
+
+.clock-container .am-pm,
+.clock-currency-container-mobile-view .am-pm {
+    padding-right: 4px;
     border-radius: 0;
+}
+
+.clock-reset-icon {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px 8px 4px;
+    background-color: var(--clock-bg);
+    color: white;
+    border-radius: 0 var(--radius-lg) 0 0;
 }
 
 .clock-reset-hint:focus {
@@ -451,11 +472,11 @@ nav {
 
 .clock-reset-hint:focus-visible {
     outline: 2px solid white;
-    outline-offset: -4px;
+    outline-offset: 2px;
 }
 
-.clock-currency-container-mobile-view .clock-reset-hint {
-    padding: 8px 2px 8px 8px;
+.clock-currency-container-mobile-view .clock-reset-icon {
+    padding: 8px 8px 8px 4px;
     background-color: transparent;
     border-radius: 0;
 }
