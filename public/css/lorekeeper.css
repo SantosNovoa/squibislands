@@ -430,6 +430,36 @@ nav {
     border-radius: 0 var(--radius-lg) 0 0;
 }
 
+/* Clock icon in front of the time: hover or tap it for when dailies reset */
+.clock-reset-hint {
+    display: flex;
+    align-items: center;
+    padding: 8px 4px 8px 10px;
+    background-color: var(--clock-bg);
+    color: white;
+    border-radius: var(--radius-lg) 0 0;
+    cursor: pointer;
+}
+
+.clock-reset-hint + .time {
+    border-radius: 0;
+}
+
+.clock-reset-hint:focus {
+    outline: none;
+}
+
+.clock-reset-hint:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -4px;
+}
+
+.clock-currency-container-mobile-view .clock-reset-hint {
+    padding: 8px 2px 8px 8px;
+    background-color: transparent;
+    border-radius: 0;
+}
+
 /* Mobile-only header bits (shown in the responsive rules below) */
 
 .clock-currency-container-mobile-view {

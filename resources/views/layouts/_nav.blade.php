@@ -1,5 +1,14 @@
+@php
+    // Only mention the weekly reset when there's an active weekly daily. Cached so the nav doesn't query on every page.
+    $hasWeeklyDailies = \Illuminate\Support\Facades\Cache::remember('nav-has-weekly-dailies', 600, function () {
+        return \App\Models\Daily\Daily::where('is_active', 1)->where('daily_timeframe', 'weekly')->exists();
+    });
+@endphp
 <div class="nav-container">
     <div class="clock-container">
+        <div class="clock-reset-hint" tabindex="0" role="button" aria-label="When dailies reset" data-weekly="{{ $hasWeeklyDailies ? 1 : 0 }}">
+            <i class="far fa-clock" aria-hidden="true"></i>
+        </div>
         <div class="time">
 
         </div>
@@ -338,6 +347,9 @@
                         </li>
                     @endguest
                     <div class="clock-currency-container-mobile-view justify-content-center">
+                        <div class="clock-reset-hint" tabindex="0" role="button" aria-label="When dailies reset" data-weekly="{{ $hasWeeklyDailies ? 1 : 0 }}">
+                            <i class="far fa-clock" aria-hidden="true"></i>
+                        </div>
                         <div class="time bg-transparent">
 
                         </div>
