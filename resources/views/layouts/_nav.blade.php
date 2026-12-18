@@ -192,9 +192,9 @@
                                     <a class="dropdown-item" href="{{ url('fetch') }}">
                                         <i class="fa-solid fa-scroll"></i> Fetch Quests
                                     </a>
-                                    {{-- <a class="dropdown-item" href="{{ url('crafting') }}">
+                                    <a class="dropdown-item" href="{{ url('crafting') }}">
                                         <i class="fa-solid fa-hammer"></i> Crafting
-                                    </a> --}}
+                                    </a>
                                     {{-- <div class="dropdown-divider"></div> --}}
                                     <a class="dropdown-item" href="{{ url('shops') }}">
                                         <i class="fa-solid fa-store"></i> Shops
