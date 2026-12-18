@@ -183,6 +183,18 @@ body {
     height: auto !important;
 }
 
+/* Rounded corners matching the site's content boxes. Page and news text can't keep inline border-radius
+   styles (they're stripped on save), so add class="rounded-lg" to an image or block instead. */
+.rounded-lg {
+    border-radius: var(--radius-lg) !important;
+}
+
+/* Rounded corners matching the site's boxes and cards. Use class="rounded-lg" in page/news text,
+   since the text cleaner removes inline border-radius styles. */
+.rounded-lg {
+    border-radius: var(--radius-lg) !important;
+}
+
 .mobile-handle {
     font-size: 1.75rem;
     position: absolute;
