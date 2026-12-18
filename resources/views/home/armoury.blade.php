@@ -30,9 +30,9 @@
                                         <div class="mb-1">
                                             <a href="#" class="inventory-gear">
                                                 @if ($stack->pivot->has_image)
-                                                    <img loading="lazy" class="rounded" src="{{ $stack->getStackImageUrl($stack->pivot->id) }}" data-toggle="tooltip" title="{{ $stack->name }}" />
+                                                    <img alt="{{ $stack->name ?? '' }}" loading="lazy" class="rounded" src="{{ $stack->getStackImageUrl($stack->pivot->id) }}" data-toggle="tooltip" title="{{ $stack->name }}" />
                                                 @elseif($stack->imageUrl)
-                                                    <img loading="lazy" class="rounded" src="{{ $stack->imageUrl }}" data-toggle="tooltip" title="{{ $stack->name }}" />
+                                                    <img alt="{{ $stack->name ?? '' }}" loading="lazy" class="rounded" src="{{ $stack->imageUrl }}" data-toggle="tooltip" title="{{ $stack->name }}" />
                                                 @else
                                                     {!! $stack->stack->displayName !!}
                                                 @endif
@@ -78,9 +78,9 @@
                                         <div class="mb-1">
                                             <a href="#" class="inventory-weapon">
                                                 @if ($stack->pivot->has_image)
-                                                    <img loading="lazy" class="rounded" src="{{ $stack->getStackImageUrl($stack->pivot->id) }}" data-toggle="tooltip" title="{{ $stack->name }}" />
+                                                    <img alt="{{ $stack->name ?? '' }}" loading="lazy" class="rounded" src="{{ $stack->getStackImageUrl($stack->pivot->id) }}" data-toggle="tooltip" title="{{ $stack->name }}" />
                                                 @elseif($stack->imageUrl)
-                                                    <img loading="lazy" class="rounded" src="{{ $stack->imageUrl }}" data-toggle="tooltip" title="{{ $stack->name }}" />
+                                                    <img alt="{{ $stack->name ?? '' }}" loading="lazy" class="rounded" src="{{ $stack->imageUrl }}" data-toggle="tooltip" title="{{ $stack->name }}" />
                                                 @else
                                                     {!! $stack->stack->displayName !!}
                                                 @endif

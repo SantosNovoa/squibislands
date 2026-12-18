@@ -48,7 +48,7 @@
         @foreach ($stat->equipment as $equipment)
             <div class="col-md-2 text-center">
                 @if ($equipment->has_image)
-                    <img loading="lazy" class="img-fluid rounded" src="{{ $equipment->imageUrl }}" data-toggle="tooltip" title="{{ $equipment->displayWithStats() }}" style="max-width: 75px;" />
+                    <img alt="{{ $equipment->name ?? '' }}" loading="lazy" class="img-fluid rounded" src="{{ $equipment->imageUrl }}" data-toggle="tooltip" title="{{ $equipment->displayWithStats() }}" style="max-width: 75px;" />
                 @else
                     {!! $equipment->displayName !!}
                 @endif

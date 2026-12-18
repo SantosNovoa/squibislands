@@ -11,7 +11,7 @@
         <form action="" method="post">
             @csrf
             <button class="btn" style="background-color:transparent;" name="daily_id" value="{{ $daily->id }}" @if($isDisabled) disabled @endif>
-                <img loading="lazy" src="{{ $daily->buttonImageUrl }}" class="w-100" style="max-width:200px;" />
+                <img alt="{{ $daily->name ?? '' }}" loading="lazy" src="{{ $daily->buttonImageUrl }}" class="w-100" style="max-width:200px;" />
             </button>
         </form>
     </div>

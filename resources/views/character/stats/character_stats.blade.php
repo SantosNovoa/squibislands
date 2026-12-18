@@ -63,9 +63,9 @@
                 @foreach ($character->equipment() as $equipment)
                     <div class="col-md-2">
                         @if ($equipment->has_image)
-                            <img loading="lazy" class="img-fluid rounded" src="{{ $equipment->imageUrl }}" data-toggle="tooltip" title="{{ $equipment->equipment->displayWithStats() }}" />
+                            <img alt="{{ $equipment->name ?? '' }}" loading="lazy" class="img-fluid rounded" src="{{ $equipment->imageUrl }}" data-toggle="tooltip" title="{{ $equipment->equipment->displayWithStats() }}" />
                         @elseif($equipment->equipment->imageurl)
-                            <img loading="lazy" class="img-fluid rounded" src="{{ $equipment->equipment->imageUrl }}" data-toggle="tooltip" title="{{ $equipment->equipment->displayWithStats() }}" />
+                            <img alt="{{ $equipment->name ?? '' }}" loading="lazy" class="img-fluid rounded" src="{{ $equipment->equipment->imageUrl }}" data-toggle="tooltip" title="{{ $equipment->equipment->displayWithStats() }}" />
                         @else
                             {!! $equipment->equipment->displayName !!}
                         @endif

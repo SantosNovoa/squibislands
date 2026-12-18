@@ -78,7 +78,7 @@
     <div class="col-md-6">
         <div class="card mb-12">
             <div class="card-body text-center">
-                <img loading="lazy" src="{{ asset('images/awards.png') }}" />
+                <img alt="" loading="lazy" src="{{ asset('images/awards.png') }}" />
                 <h5 class="card-title">{{ ucfirst(__('awards.awards')) }}</h5>
             </div>
             <ul class="list-group list-group-flush">

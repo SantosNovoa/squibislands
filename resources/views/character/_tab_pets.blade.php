@@ -68,7 +68,7 @@
                     @foreach ($chunk as $pet)
                         <div class="align-items-center character-items-info-container">
                             <a href="{{ $pet->pet->url }}">
-                                <img loading="lazy" src="{{ $pet->pet->variantImage($pet->id) }}" class="rounded img-fluid character-item-img" />
+                                <img alt="{{ $pet->name ?? '' }}" loading="lazy" src="{{ $pet->pet->variantImage($pet->id) }}" class="rounded img-fluid character-item-img" />
                             </a>
                             @if (config('lorekeeper.pets.pet_bonding_enabled'))
                                 <div class="progress mb-2" style="width: 100%;">

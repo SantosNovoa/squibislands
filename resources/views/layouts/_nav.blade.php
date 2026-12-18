@@ -11,7 +11,7 @@
         <div class="container-fluid">
 
             @if (View::hasSection('sidebar'))
-                <a href="#" class="btn btn-sm btn-outline-light" id="mobileMenuButton"> <i class="fas fa-caret-right ml-0"></i></a>
+                <a href="#" class="btn btn-sm btn-outline-light" id="mobileMenuButton" aria-label="Open the sidebar menu"> <i class="fas fa-caret-right ml-0"></i></a>
             @endif
 
 
@@ -28,15 +28,15 @@
                 <ul class="navbar-nav mr-auto">
                     <li class="nav-item dropdown">
                         @if ((Auth::check() && Auth::user()->is_news_unread && config('lorekeeper.extensions.navbar_news_notif')) || (Auth::check() && Auth::user()->is_sales_unread && config('lorekeeper.extensions.navbar_news_notif')))
-                            <a id="inventoryDropdown" class="nav-link dropdown-toggle text-warning" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                            <a id="officialDropdown" class="nav-link dropdown-toggle text-warning" href="#" role="button" title="Official" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                                 <i class="fas fa-bell"></i><span class="nav-text"><strong>Official</strong></span>
                             </a>
                         @else
-                            <a id="inventoryDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                            <a id="officialDropdown" class="nav-link dropdown-toggle" href="#" role="button" title="Official" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                                 <i class="fa-solid fa-envelope"></i> <span class="nav-text">Official</span>
                             </a>
                         @endif
-                        <div class="dropdown-menu" aria-labelledby="inventoryDropdown">
+                        <div class="dropdown-menu" aria-labelledby="officialDropdown">
                             <div class="dropdown-menu-inner">
                                 @if (Auth::check() && Auth::user()->is_news_unread && config('lorekeeper.extensions.navbar_news_notif'))
                                     <a class="dropdown-item d-flex text-warning" href="{{ url('news') }}"><strong><i class="fa-solid fa-newspaper"></i> News</strong></a>
@@ -63,10 +63,10 @@
                     </li>
 
                     <li class="nav-item dropdown">
-                        <a id="inventoryDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                        <a id="speciesDropdown" class="nav-link dropdown-toggle" href="#" role="button" title="Species" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                             <i class="fa-solid fa-paw"></i> <span class="nav-text">Species</span>
                         </a>
-                        <div class="dropdown-menu dropdown-menu-two-column" aria-labelledby="navbarDropdown">
+                        <div class="dropdown-menu dropdown-menu-two-column" aria-labelledby="speciesDropdown">
                             <div class="dropdown-menu-inner">
                                 <div class="dropdown-column">
                                     <h3 class="dropdown-header" style="color: black;font-size: 18px; text-align:center;">Guides</h3>
@@ -111,11 +111,11 @@
                     </li>
 
                     <li class="nav-item dropdown">
-                        <a id="inventoryDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                        <a id="guidesDropdown" class="nav-link dropdown-toggle" href="#" role="button" title="Guides" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                             <i class="fa-solid fa-circle-info"></i> <span class="nav-text">Guides</span>
                         </a>
 
-                        <div class="dropdown-menu" aria-labelledby="inventoryDropdown">
+                        <div class="dropdown-menu" aria-labelledby="guidesDropdown">
                             <div class="dropdown-menu-inner">
                                 <a class="dropdown-item" href="{{ url('info/beginner') }}">
                                     <i class="fa-solid fa-hourglass-start"></i> Beginners Guide
@@ -146,11 +146,11 @@
                     </li>
 
                     <li class="nav-item dropdown">
-                        <a id="inventoryDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                        <a id="masterlistDropdown" class="nav-link dropdown-toggle" href="#" role="button" title="Masterlist" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                             <i class="fa-solid fa-rectangle-list"></i> <span class="nav-text">Masterlist</span>
                         </a>
 
-                        <div class="dropdown-menu" aria-labelledby="inventoryDropdown">
+                        <div class="dropdown-menu" aria-labelledby="masterlistDropdown">
                             <div class="dropdown-menu-inner">
                                 <a class="dropdown-item" href="{{ url('masterlist') }}">
                                     <i class="fa-solid fa-fish"></i> Squibs
@@ -167,10 +167,10 @@
 
                     @if (Auth::check())
                         <li class="nav-item dropdown">
-                            <a id="inventoryDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                            <a id="playDropdown" class="nav-link dropdown-toggle" href="#" role="button" title="Play" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                                 <i class="fa-solid fa-gamepad"></i> <span class="nav-text">Play</span>
                             </a>
-                            <div class="dropdown-menu" aria-labelledby="inventoryDropdown">
+                            <div class="dropdown-menu" aria-labelledby="playDropdown">
                                 <div class="dropdown-menu-inner">
                                     <a class="dropdown-item" href="{{ url('dailies') }}">
                                         <i class="fa-solid fa-alarm-clock"></i> Dailies
@@ -199,11 +199,11 @@
                         </li>
                     @endif
                     <li class="nav-item dropdown">
-                        <a id="browseDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                        <a id="communityDropdown" class="nav-link dropdown-toggle" href="#" role="button" title="Community" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                             <i class="fa-solid fa-user-group"></i> <span class="nav-text">Community</span>
                         </a>
 
-                        <div class="dropdown-menu" aria-labelledby="browseDropdown">
+                        <div class="dropdown-menu" aria-labelledby="communityDropdown">
                             <div class="dropdown-menu-inner">
                                 <a class="dropdown-item" href="{{ url('users') }}">
                                     <i class="fa-solid fa-users"></i> Users
@@ -243,7 +243,7 @@
                     @else
                         @if (Auth::user()->isStaff)
                             <li class="nav-item d-flex justify-content-center align-items-center">
-                                <a class="nav-link pr-0 pl-0" href="{{ url('admin') }}"><i class="fas fa-crown"></i></a><span class="nav-admin-text">Admin Panel</span>
+                                <a class="nav-link pr-0 pl-0" href="{{ url('admin') }}" title="Admin Panel" aria-label="Admin Panel"><i class="fas fa-crown"></i></a><span class="nav-admin-text">Admin Panel</span>
                             </li>
                         @endif
                         @if (Auth::user()->notifications_unread)
@@ -253,11 +253,11 @@
                         @endif
 
                         <li class="nav-item dropdown">
-                            <a id="browseDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
+                            <a id="submitDropdown" class="nav-link dropdown-toggle" href="#" role="button" title="Submit" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
                                 Submit
                             </a>
 
-                            <div class="dropdown-menu" aria-labelledby="browseDropdown">
+                            <div class="dropdown-menu" aria-labelledby="submitDropdown">
                                 <div class="dropdown-menu-inner">
                                     <a class="dropdown-item" href="{{ url('gallery/submit') }}">
                                         <i class="fa-solid fa-images"></i> Gallery

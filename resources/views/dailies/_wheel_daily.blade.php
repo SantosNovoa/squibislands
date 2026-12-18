@@ -10,7 +10,7 @@
 
 <div class="text-{{ $wheel->alignment }}" style="background-size:cover; background-image:url('{{$wheel->backgroundUrl}}');">
     <div class="row justify-content-center {{ $wheel->marginAlignment() }}" style="width:{{ $wheel->size }}px;height:50px;">
-        <img loading="lazy" src="{{ $wheel->stopperUrl }}" style="max-height:50px;">
+        <img alt="{{ $wheel->name ?? '' }}" loading="lazy" src="{{ $wheel->stopperUrl }}" style="max-height:50px;">
     </div>
     <div id="#canvas-container" class="w-100 {{ $wheel->marginAlignment() }}" style="max-width:{{ $wheel->size }}px;max-height:{{ $wheel->size}}px;">
         <canvas class="@if($isDisabled) disabled @endif" id='canvas' width="{{ $wheel->size }}" height="{{ $wheel->size }}" 

@@ -22,22 +22,42 @@
 
     
     <!-- Primary Meta Tags -->
-    <meta name="title" content="{{ config('lorekeeper.settings.site_name', 'Lorekeeper') }}{!! View::hasSection('title') ? ' - ' . trim(View::getSection('title')) : '' !!}">
-    <meta name="description" content="{!! View::hasSection('meta-desc') ? trim(strip_tags(View::getSection('meta-desc'))) : config('lorekeeper.settings.site_desc', 'A Lorekeeper ARPG') !!}">
+    @php
+        // Shared values for the search and link-preview tags below. Titles and descriptions are decoded and then
+        // escaped once, so names with quotes or ampersands can't break the tags or show up as &amp;.
+        $metaTitle = html_entity_decode(config('lorekeeper.settings.site_name', 'Lorekeeper') . (View::hasSection('title') ? ' - ' . trim(View::getSection('title')) : ''), ENT_QUOTES);
+        $metaDesc = html_entity_decode(View::hasSection('meta-desc') ? trim(strip_tags(View::getSection('meta-desc'))) : config('lorekeeper.settings.site_desc', 'A Lorekeeper ARPG'), ENT_QUOTES);
+        // Pages like characters, items and profiles set their own preview image; everything else uses the site's share image
+        $metaImg = View::hasSection('meta-img') ? trim(View::getSection('meta-img')) : '';
+        $metaImgIsDefault = $metaImg === '';
+        if ($metaImgIsDefault) {
+            $metaImg = asset('images/share-image.jpg');
+        }
+    @endphp
+    <meta name="title" content="{{ $metaTitle }}">
+    <meta name="description" content="{{ $metaDesc }}">
+    {{-- Colour of the bar beside link previews in Discord and of the browser bar on phones --}}
+    <meta name="theme-color" content="#1a8395">
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph / Facebook / Discord -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="{{ config('app.url', 'http://localhost') }}">
-    <meta property="og:image" content="{{ View::hasSection('meta-img') ? View::getSection('meta-img') : asset('images/meta-image.png') }}">
-    <meta property="og:title" content="{{ config('lorekeeper.settings.site_name', 'Lorekeeper') }}{!! View::hasSection('title') ? ' - ' . trim(View::getSection('title')) : '' !!}">
-    <meta property="og:description" content="{!! View::hasSection('meta-desc') ? trim(strip_tags(View::getSection('meta-desc'))) : config('lorekeeper.settings.site_desc', 'A Lorekeeper ARPG') !!}">
+    <meta property="og:site_name" content="{{ config('lorekeeper.settings.site_name', 'Lorekeeper') }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ $metaImg }}">
+    @if ($metaImgIsDefault)
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="{{ config('lorekeeper.settings.site_name', 'Lorekeeper') }}">
+    @endif
+    <meta property="og:title" content="{{ $metaTitle }}">
+    <meta property="og:description" content="{{ $metaDesc }}">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="{{ config('app.url', 'http://localhost') }}">
-    <meta property="twitter:image" content="{{ View::hasSection('meta-img') ? View::getSection('meta-img') : asset('images/meta-image.png') }}">
-    <meta property="twitter:title" content="{{ config('lorekeeper.settings.site_name', 'Lorekeeper') }}{!! View::hasSection('title') ? ' - ' . trim(View::getSection('title')) : '' !!}">
-    <meta property="twitter:description" content="{!! View::hasSection('meta-desc') ? trim(strip_tags(View::getSection('meta-desc'))) : config('lorekeeper.settings.site_desc', 'A Lorekeeper ARPG') !!}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ url()->current() }}">
+    <meta name="twitter:image" content="{{ $metaImg }}">
+    <meta name="twitter:title" content="{{ $metaTitle }}">
+    <meta name="twitter:description" content="{{ $metaDesc }}">
 
     <!-- No AI scraping directives -->
     <meta name="robots" content="noai">
@@ -72,6 +92,8 @@
     <!-- Styles -->
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <link href="{{ asset('css/lorekeeper.css?v=' . filemtime(public_path('css/lorekeeper.css'))) }}" rel="stylesheet">
+    {{-- The content box's grain texture is only found once lorekeeper.css is read; preloading starts it right away --}}
+    <link rel="preload" as="image" type="image/webp" href="{{ asset('images/noise.webp') }}">
 
     {{-- Font Awesome: loaded without holding up the first paint (preload, then switched to a stylesheet once it arrives).
          Icons can appear a moment after the text. The <noscript> copy covers browsers with JavaScript turned off. --}}
@@ -205,7 +227,7 @@
                         @if($featuredChar && $featuredChar->user_id == Auth::user()->id)
                             <div class="featured-character">
                                 <a href="{{ $featuredChar->url }}">
-                                    <img src="{{ $featuredChar->image->thumbnailUrl }}" class="img-thumbnail" />
+                                    <img src="{{ $featuredChar->image->thumbnailUrl }}" class="img-thumbnail" alt="{{ $featuredChar->fullName }}" />
                                 </a>
                             </div>
                             <div class="mt-1">
@@ -219,7 +241,7 @@
                             </a>
                         @else
                             <div class="featured-character">
-                                <a href="#"><img src="{{ asset('images/account.png') }}" class="img-thumbnail" /></a>
+                                <a href="{{ url('characters') }}" aria-label="Select a character"><img src="{{ asset('images/account.png') }}" class="img-thumbnail" alt="" /></a>
                             </div>
                             <p>Character not found!</p>
                             <a href="{{ url('characters') }}" class="btn btn-primary" style="text-transform: none; color: #fff; font-family: Lato, sans-serif;">
@@ -228,7 +250,7 @@
                         @endif
                     @else
                         <div class="featured-character">
-                            <a href="#"><img src="{{ asset('images/account.png') }}" class="img-thumbnail" /></a>
+                            <a href="{{ url('characters') }}" aria-label="Select a character"><img src="{{ asset('images/account.png') }}" class="img-thumbnail" alt="" /></a>
                         </div>
                         <strong class="p-2">You haven't selected a character!</strong>
                         <a href="{{ url('characters') }}" class="btn btn-primary" style="text-transform: none; color: #fff; font-family: Lato, sans-serif; min-width: 110px;">

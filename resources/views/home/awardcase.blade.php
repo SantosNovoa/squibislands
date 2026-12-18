@@ -78,7 +78,7 @@
                         <div class="card-body row mb-3">
                             @if ($award->imageUrl)
                                 <div class="col-md-3 world-entry-image border-right">
-                                    <a href="{{ $award->imageUrl }}" data-lightbox="entry" data-title="{{ $award->name }}"><img loading="lazy" src="{{ $award->imageUrl }}" class="world-entry-image img-fluid" /></a>
+                                    <a href="{{ $award->imageUrl }}" data-lightbox="entry" data-title="{{ $award->name }}"><img alt="{{ $award->name ?? '' }}" loading="lazy" src="{{ $award->imageUrl }}" class="world-entry-image img-fluid" /></a>
                                 </div>
                             @endif
                             <div class="{{ $award->imageUrl ? 'col-md-9' : 'col-md-12' }}">

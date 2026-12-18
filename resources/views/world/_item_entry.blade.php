@@ -85,7 +85,7 @@
                                     @foreach (parseAssetData($item->tag('border')->data, true) as $type)
                                         @foreach ($type as $border)
                                             <div class="col-md" style="{{ Auth::check() && Auth::user()->hasBorder($border['asset']->id) ? 'text-decoration: line-through; opacity:0.5;' : '' }}">
-                                                <img loading="lazy" src="{{ $border['asset']->image_url }}" style="height: 3rem; padding-right: .5rem;"> {!! $border['asset'] ? $border['asset']->displayName : '(Deleted Border)' !!}
+                                                <img alt="" loading="lazy" src="{{ $border['asset']->image_url }}" style="height: 3rem; padding-right: .5rem;"> {!! $border['asset'] ? $border['asset']->displayName : '(Deleted Border)' !!}
                                             </div>
                                         @endforeach
                                     @endforeach

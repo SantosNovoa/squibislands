@@ -16,7 +16,7 @@
         <div class="card mb-3">
             <div class="card-body">
                 @if($recipe->imageUrl)
-                    <div class="world-entry-image text-center mb-2"><a href="{{ $recipe->imageUrl }}" data-lightbox="entry" data-title="{{ $recipe->name }}"><img loading="lazy" src="{{ $recipe->imageUrl }}" class="world-entry-image mw-100" style="max-height:300px;" /></a></div>
+                    <div class="world-entry-image text-center mb-2"><a href="{{ $recipe->imageUrl }}" data-lightbox="entry" data-title="{{ $recipe->name }}"><img alt="{{ $recipe->name ?? '' }}" loading="lazy" src="{{ $recipe->imageUrl }}" class="world-entry-image mw-100" style="max-height:300px;" /></a></div>
                 @endif
 
                 <div>

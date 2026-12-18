@@ -25,7 +25,7 @@
                                 <div class="mb-1">
                                     <a href="#" class="weapon-stack">
                                         @if ($weapon->pivot->has_image)
-                                        <img loading="lazy" src="{{ url('images/data/user-weapons/' . $weapon->pivot->id . '-image.png') }}">@else<img loading="lazy" src="{{ $weapon->imageUrl }}" />
+                                        <img alt="" loading="lazy" src="{{ url('images/data/user-weapons/' . $weapon->pivot->id . '-image.png') }}">@else<img alt="{{ $weapon->name ?? '' }}" loading="lazy" src="{{ $weapon->imageUrl }}" />
                                         @endif
                                     </a>
                                 </div>
@@ -61,7 +61,7 @@
                                 <div class="mb-1">
                                     <a href="#" class="gear-stack">
                                         @if ($gear->pivot->has_image)
-                                        <img loading="lazy" src="{{ url('images/data/user-gears/' . $gear->pivot->id . '-image.png') }}">@else<img loading="lazy" src="{{ $gear->imageUrl }}" />
+                                        <img alt="" loading="lazy" src="{{ url('images/data/user-gears/' . $gear->pivot->id . '-image.png') }}">@else<img alt="{{ $gear->name ?? '' }}" loading="lazy" src="{{ $gear->imageUrl }}" />
                                         @endif
                                     </a>
                                 </div>

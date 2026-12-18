@@ -27,7 +27,7 @@
                             <div class="col-sm-3 col-6 text-center inventory-item" data-id="{{ $pet->pivot->id }}" data-name="{{ $user->name }}'s {{ $pet->pivot->pet_name ?? $pet->name }}">
                                 <div class="mb-1">
                                     <a href="#" class="inventory-stack">
-                                        <img loading="lazy" class="img-fluid rounded" src="{{ $pet->VariantImage($pet->pivot->id) }}" />
+                                        <img alt="{{ $pet->name ?? '' }}" loading="lazy" class="img-fluid rounded" src="{{ $pet->VariantImage($pet->pivot->id) }}" />
                                     </a>
                                 </div>
                                 <div>

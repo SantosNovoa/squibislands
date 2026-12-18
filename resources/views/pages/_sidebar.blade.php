@@ -4,7 +4,7 @@
     <li class="sidebar-section p-2 feat-container">
         @if(isset($featured) && $featured)
             <div class="featured-character">
-                <a href="{{ $featured->url }}"><img loading="lazy" src="{{ $featured->image->thumbnailUrl }}" class="img-thumbnail" /></a>
+                <a href="{{ $featured->url }}"><img alt="{{ $featured->fullName ?? '' }}" loading="lazy" src="{{ $featured->image->thumbnailUrl }}" class="img-thumbnail" /></a>
             </div>
             <div class="mt-1">
                 <a href="{{ $featured->url }}" class="h5 mb-0">@if(!$featured->is_visible) <i class="fas fa-eye-slash"></i> @endif {{ Illuminate\Support\Str::limit($featured->fullName, 15, $end = '...')  }}</a>

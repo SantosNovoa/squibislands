@@ -1,7 +1,7 @@
 {{-- for use with gear or weapons --}}
 <div class="row world-entry">
     @if ($imageUrl)
-        <div class="col-md-3 world-entry-image"><a href="{{ $imageUrl }}" data-lightbox="entry" data-title="{{ $name }}"><img loading="lazy" src="{{ $imageUrl }}" class="world-entry-image" /></a></div>
+        <div class="col-md-3 world-entry-image"><a href="{{ $imageUrl }}" data-lightbox="entry" data-title="{{ $name }}"><img alt="" loading="lazy" src="{{ $imageUrl }}" class="world-entry-image" /></a></div>
     @endif
     <div class="{{ $imageUrl ? 'col-md-9' : 'col-12' }}">
         @if (isset($edit))
@@ -33,7 +33,7 @@
                                         <small>
                                             (Upgrade costs {{ $item->cost }}
                                             @if ($item->currency_id != 0)
-                                                <img loading="lazy" src="{!! $item->currency->iconurl !!}">
+                                                <img alt="" loading="lazy" src="{!! $item->currency->iconurl !!}">
                                                 {!! $item->currency->displayName !!})
                                             @elseif($item->currency_id == 0)
                                                 stat points.)

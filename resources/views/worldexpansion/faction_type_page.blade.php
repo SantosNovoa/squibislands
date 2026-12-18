@@ -6,10 +6,10 @@
 
 @section('content')
     {!! breadcrumbs(['World' => 'world', 'Factions Types' => 'world/faction-types', $type->names => 'world/factions/' . $type->id]) !!}
-    <h1><img loading="lazy" src="{{ $type->thumbUrl }}" style="max-height:25px;vertical-align:inherit;" />{!! $type->displayName !!} ({!! $type->names !!})</h1>
+    <h1><img alt="{{ $type->name ?? '' }}" loading="lazy" src="{{ $type->thumbUrl }}" style="max-height:25px;vertical-align:inherit;" />{!! $type->displayName !!} ({!! $type->names !!})</h1>
 
     @if ($type->image_extension)
-        <div class="text-center"><img loading="lazy" src="{{ $type->imageUrl }}" class="mw-100 mb-3" /></div>
+        <div class="text-center"><img alt="{{ $type->name ?? '' }}" loading="lazy" src="{{ $type->imageUrl }}" class="mw-100 mb-3" /></div>
     @endif
 
     @isset($type->summary)

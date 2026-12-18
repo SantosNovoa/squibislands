@@ -64,7 +64,7 @@
     --link-hover-color: rgba(0, 0, 0, 1);
     --header-link-color: white; /* links sitting on coloured headers (award case, inventory, prompts) */
     /* Faded text: breadcrumbs, help icons, footer copyright */
-    --text-faint: rgba(0, 0, 0, 0.3);
+    --text-faint: rgba(0, 0, 0, 0.6); /* dark enough to pass the 4.5:1 contrast minimum on the light panels */
     /* Navbar link hover */
     --nav-hover-color: rgba(72, 223, 249, 0.8);
 
@@ -181,6 +181,11 @@ body {
 .parsed-text img {
     max-width: 100% !important;
     height: auto !important;
+}
+
+/* Links inside the welcome/terms pop-up are underlined so they don't rely on colour alone */
+#termsModal .modal-body a {
+    text-decoration: underline;
 }
 
 /* Rounded corners matching the site's content boxes. Page and news text can't keep inline border-radius
@@ -602,10 +607,23 @@ nav {
     }
 }
 
-@media (max-width: 1539px) {
+/* Between phone and wide-desktop widths the navbar shows icons only. The labels stay in the page for screen
+   readers (hidden visually, not removed), and each menu has a title so hovering shows its name. */
+@media (min-width: 768px) and (max-width: 1539px) {
     .navbar .nav-text {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
     }
+}
+
+@media (max-width: 1539px) {
 
     .navbar .nav-link {
         padding-left: 1rem;
@@ -790,8 +808,13 @@ nav {
         text-align: center;
     }
 
-    #inventoryDropdown,
-    #browseDropdown {
+    #officialDropdown,
+    #speciesDropdown,
+    #guidesDropdown,
+    #masterlistDropdown,
+    #playDropdown,
+    #communityDropdown,
+    #submitDropdown {
         display: flex;
         justify-content: center;
         align-items: center;

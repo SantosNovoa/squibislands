@@ -33,7 +33,7 @@
         <div class="col-md-6">
             <div class="text-center">
                 <div class="mb-1">
-                    <img loading="lazy" src="{{ $pet->pet->VariantImage($pet->variant_id) }}" class="img-fluid" />
+                    <img alt="{{ $pet->name ?? '' }}" loading="lazy" src="{{ $pet->pet->VariantImage($pet->variant_id) }}" class="img-fluid" />
                 </div>
             </div>
         </div>
@@ -55,7 +55,7 @@
                             </div>
                             <div class="col-md align-self-center">
                                 @if ($drops->petItem->has_image)
-                                    <img loading="lazy" src="{{ $drops->petItem->imageUrl }}"><br />
+                                    <img alt="{{ $drops->name ?? '' }}" loading="lazy" src="{{ $drops->petItem->imageUrl }}"><br />
                                 @endif
                                 {!! $drops->petItem->displayName !!} ({{ $drops->petQuantity }}/{{ $drops->dropData->interval }})
                             </div>
@@ -69,7 +69,7 @@
                             </div>
                             <div class="col-md align-self-center">
                                 @if ($drops->variantItem->has_image)
-                                    <img loading="lazy" src="{{ $drops->variantItem->imageUrl }}"><br />
+                                    <img alt="{{ $drops->name ?? '' }}" loading="lazy" src="{{ $drops->variantItem->imageUrl }}"><br />
                                 @endif
                                 {!! $drops->variantItem->displayName !!} ({{ $drops->variantQuantity }} every {{ $drops->dropData->frequency > 1 ? $drops->dropData->frequency . ' ' . $drops->dropData->interval . 's' : $drops->dropData->interval }})
                             </div>

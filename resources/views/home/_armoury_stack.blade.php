@@ -79,7 +79,7 @@
                         <p class="alert alert-info my-2">This equipment can be upgraded to {!! $stack->equipment->parent->displayName !!}!</p>
                         <p>Upgrade costs {{ $stack->equipment->cost }}
                             @if ($stack->equipment->currency_id != 0)
-                                <img loading="lazy" src="{!! $stack->equipment->currency->iconurl !!}"> {!! $stack->equipment->currency->displayName !!}.
+                                <img alt="" loading="lazy" src="{!! $stack->equipment->currency->iconurl !!}"> {!! $stack->equipment->currency->displayName !!}.
                             @else
                                 stat points.
                             @endif
