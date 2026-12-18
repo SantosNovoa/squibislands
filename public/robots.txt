@@ -1,5 +1,4 @@
 User-agent: *
-<<<<<<< HEAD
 Disallow: /user/
 Disallow: /masterlist/
 Disallow: /sublist/
@@ -46,6 +45,3 @@ User-agent: VelenPublicWebCrawler
 User-agent: YouBot
 User-agent: SemrushBot
 Disallow: /
-=======
-Disallow:
->>>>>>> Cylunny/extension/polls-and-forms
