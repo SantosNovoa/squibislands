@@ -293,14 +293,20 @@ class PetService extends Service
             if (DB::table('prompt_rewards')->where('rewardable_type', 'Pet')->where('rewardable_id', $pet->id)->exists()) {
                 throw new \Exception('A prompt currently distributes this pet as a reward. Please remove the pet before deleting it.');
             }
-            if (DB::table('user_pets_log')->where('pet_id', $pet->id)->exists()) {
-                throw new \Exception('At least one log currently has this pet. Please remove the log(s) before deleting it.');
-            }
             if (DB::table('shop_stock')->where('item_id', $pet->id)->where('stock_type', 'Pet')->exists()) {
                 throw new \Exception('A shop currently stocks this pet. Please remove the pet before deleting it.');
             }
 
             $name = $pet->name;
+
+            // Nobody owns the pet any more, so clear what's left of it: its transfer logs and any emptied or
+            // removed stacks (with their drop timers and bonding levels). The logs and stacks point at the pet
+            // in the database, so they have to go first or the pet can't be deleted.
+            $stackIds = DB::table('user_pets')->where('pet_id', $pet->id)->pluck('id');
+            DB::table('user_pets_log')->where('pet_id', $pet->id)->orWhereIn('stack_id', $stackIds)->delete();
+            DB::table('pet_drops')->whereIn('user_pet_id', $stackIds)->delete();
+            DB::table('user_pet_levels')->whereIn('user_pet_id', $stackIds)->delete();
+            DB::table('user_pets')->whereIn('id', $stackIds)->delete();
 
             // Delete character drops and drop data if they exist
             if ($pet->dropData) {
